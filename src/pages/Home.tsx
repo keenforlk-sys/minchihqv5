@@ -138,7 +138,7 @@ export default function Home() {
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Pro</span>
                 </div>
                 <h2 className="mt-6 font-display text-2xl font-bold tracking-tightest text-navy-800">
-                  Professionals supporting businesses.
+                  Supporting your businesses.
                 </h2>
                 <p className="mt-4 text-sm text-navy-500 leading-relaxed">
                   Partner with us or serve your own clients — leverage Minchi's organised information to power your professional work.
