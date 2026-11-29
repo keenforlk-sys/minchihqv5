@@ -1,258 +1,262 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check, Users, Briefcase, CreditCard } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
-import { DeviceMockup } from '../components/Illustrations';
-import type { ReactNode } from 'react';
+import {
+  InfoFlowIllustration,
+  ProcessFourStage,
+  NetworkIllustration,
+} from '../components/Illustrations';
 
-const modules = [
-  { name: 'Foods & POS', desc: 'Restaurant and retail point of sale with real-time sales tracking.' },
-  { name: 'Sales', desc: 'Manage sales orders, customers and transactions across channels.' },
-  { name: 'Stock', desc: 'Track inventory, stock movements and warehouse levels live.' },
-  { name: 'Bills', desc: 'Record and manage supplier bills, expenses and payment cycles.' },
-  { name: 'Staff', desc: 'Manage employees, shifts, attendance and staff-related records.' },
-  { name: 'Stays', desc: 'Handle bookings, rooms and guest operations for hospitality.' },
-  { name: 'Events', desc: 'Plan, schedule and manage events and associated operations.' },
-  { name: 'Assets', desc: 'Track business assets, depreciation and operational equipment.' },
+const areas = [
+  'Sales records and daily closing information',
+  'Stock records',
+  'Bills and expenses',
+  'Assets and operational records',
+  'Staff-related records',
+  'Business documents',
+  'Operational summaries and reports',
 ];
 
-/* Each module gets a clean, uniform mini-UI: a header bar, one focal
-   element, and a single gradient accent. Consistent padding & spacing. */
-function ModuleCard({ name, desc, index }: { name: string; desc: string; index: number }) {
-  return (
-    <div className="group h-full rounded-3xl bg-white border border-navy-100 overflow-hidden transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1 hover:border-navy-200">
-      <div className="relative h-36 bg-navy-50/40 border-b border-navy-100 overflow-hidden flex items-center justify-center">
-        <div className="absolute inset-0 grid-bg opacity-30" aria-hidden />
-        <ModuleVisual index={index} />
-      </div>
-      <div className="p-6">
-        <h3 className="font-display text-lg font-semibold text-navy-800">{name}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-navy-500">{desc}</p>
-      </div>
-    </div>
-  );
-}
-
-function ModuleVisual({ index }: { index: number }) {
-  // A shared clean "app window" chrome with one unique focal chart inside.
-  const visuals: ReactNode[] = [
-    // 0 Foods & POS — receipt + total
-    <g key="0">
-      <rect x="52" y="20" width="56" height="80" rx="6" fill="white" stroke="#15162A" strokeOpacity="0.1" />
-      <rect x="58" y="28" width="32" height="3" rx="1.5" fill="#15162A" fillOpacity="0.15" />
-      <rect x="58" y="38" width="44" height="2" rx="1" fill="#15162A" fillOpacity="0.08" />
-      <rect x="58" y="46" width="38" height="2" rx="1" fill="#15162A" fillOpacity="0.08" />
-      <rect x="58" y="54" width="44" height="2" rx="1" fill="#15162A" fillOpacity="0.08" />
-      <line x1="58" y1="64" x2="102" y2="64" stroke="#15162A" strokeOpacity="0.1" strokeDasharray="2 2" />
-      <rect x="58" y="72" width="24" height="4" rx="2" fill="#15162A" fillOpacity="0.15" />
-      <rect x="84" y="70" width="20" height="8" rx="2" fill="url(#mg)" />
-    </g>,
-    // 1 Sales — line chart
-    <g key="1">
-      <rect x="36" y="22" width="88" height="56" rx="8" fill="white" stroke="#15162A" strokeOpacity="0.08" />
-      <path d="M46 66 L60 54 L74 60 L88 44 L102 50 L114 38" stroke="url(#mg)" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="114" cy="38" r="3" fill="url(#mg)" />
-    </g>,
-    // 2 Stock — bars
-    <g key="2">
-      <rect x="36" y="22" width="88" height="56" rx="8" fill="white" stroke="#15162A" strokeOpacity="0.08" />
-      {[44, 56, 48, 66, 58].map((h, i) => (
-        <rect key={i} x={46 + i * 14} y={70 - h * 0.5} width="8" height={h * 0.5} rx="2" fill={i === 3 ? 'url(#mg)' : '#15162A'} fillOpacity={i === 3 ? '1' : '0.12'} />
-      ))}
-    </g>,
-    // 3 Bills — list with amounts
-    <g key="3">
-      <rect x="36" y="22" width="88" height="56" rx="8" fill="white" stroke="#15162A" strokeOpacity="0.08" />
-      {[0, 1, 2].map((i) => (
-        <g key={i}>
-          <rect x="44" y={30 + i * 15} width="36" height="3" rx="1.5" fill="#15162A" fillOpacity="0.1" />
-          <rect x="92" y={29 + i * 15} width="24" height="5" rx="2.5" fill={i === 0 ? 'url(#mg)' : '#15162A'} fillOpacity={i === 0 ? '1' : '0.1'} />
-        </g>
-      ))}
-    </g>,
-    // 4 Staff — avatar rows
-    <g key="4">
-      <rect x="36" y="22" width="88" height="56" rx="8" fill="white" stroke="#15162A" strokeOpacity="0.08" />
-      {[0, 1, 2].map((i) => (
-        <g key={i}>
-          <circle cx="50" cy={34 + i * 15} r="5" fill="#15162A" fillOpacity="0.1" />
-          <rect x="60" y={31 + i * 15} width="40" height="3" rx="1.5" fill="#15162A" fillOpacity="0.1" />
-          <rect x="104" y={30 + i * 15} width="14" height="5" rx="2.5" fill={i === 0 ? 'url(#mg)' : '#15162A'} fillOpacity={i === 0 ? '1' : '0.08'} />
-        </g>
-      ))}
-    </g>,
-    // 5 Stays — room grid
-    <g key="5">
-      <rect x="36" y="22" width="88" height="56" rx="8" fill="white" stroke="#15162A" strokeOpacity="0.08" />
-      {[0, 1, 2].map((row) =>
-        [0, 1, 2, 3].map((col) => {
-          const filled = (row + col) % 3 === 0;
-          return (
-            <rect
-              key={`${row}-${col}`}
-              x={44 + col * 18}
-              y={30 + row * 14}
-              width="14"
-              height="10"
-              rx="2"
-              fill={filled ? 'url(#mg)' : '#15162A'}
-              fillOpacity={filled ? '0.8' : '0.08'}
-            />
-          );
-        })
-      )}
-    </g>,
-    // 6 Events — calendar
-    <g key="6">
-      <rect x="36" y="22" width="88" height="56" rx="8" fill="white" stroke="#15162A" strokeOpacity="0.08" />
-      <rect x="36" y="22" width="88" height="14" rx="8" fill="#15162A" fillOpacity="0.06" />
-      <rect x="72" y="44" width="16" height="16" rx="3" fill="url(#mg)" />
-      <rect x="50" y="44" width="16" height="16" rx="3" fill="#15162A" fillOpacity="0.08" />
-      <rect x="94" y="44" width="16" height="16" rx="3" fill="#15162A" fillOpacity="0.08" />
-      <rect x="50" y="64" width="60" height="3" rx="1.5" fill="#15162A" fillOpacity="0.08" />
-    </g>,
-    // 7 Assets — depreciation curve
-    <g key="7">
-      <rect x="36" y="22" width="88" height="56" rx="8" fill="white" stroke="#15162A" strokeOpacity="0.08" />
-      <path d="M46 32 C 60 36, 74 48, 88 56 C 100 62, 108 64, 114 66" stroke="url(#mg)" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <circle cx="46" cy="32" r="3" fill="#15162A" fillOpacity="0.2" />
-      <circle cx="114" cy="66" r="3" fill="url(#mg)" />
-    </g>,
-  ];
-
-  return (
-    <svg viewBox="0 0 160 120" className="relative w-full h-full" fill="none" aria-hidden>
-      <defs>
-        <linearGradient id="mg" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#FF5C1A" />
-          <stop offset="100%" stopColor="#FFCB01" />
-        </linearGradient>
-      </defs>
-      {visuals[index % visuals.length]}
-    </svg>
-  );
-}
+const keepOptions = [
+  {
+    icon: Users,
+    title: 'Have an existing team?',
+    body: 'Your managers and employees can continue running the business. Minchi supports agreed information collection, processing and reporting activities.',
+  },
+  {
+    icon: Briefcase,
+    title: 'Already work with external professionals?',
+    body: 'We help maintain organised business records and documentation that can support your accountants, auditors, tax consultants, HR consultants and legal advisors.',
+  },
+  {
+    icon: CreditCard,
+    title: 'Already have a POS?',
+    body: 'Keep using it. We can work with your existing system and support other information management requirements. You can also use Minchi Foods or Minchi Sales for sales management.',
+  },
+];
 
 export default function Business() {
   return (
     <>
       <PageHero
         eyebrow="Minchi Business"
-        title={<>Your entire business. One complete solution.</>}
-        subtitle="Manage sales, stock, bills, assets, staff and more. Everything your business needs, including POS, in one connected system."
+        title={<>Your business information. Taken care of.</>}
+        subtitle="We collect, extract, process and organise your business information, delivering structured records and reports that help you stay informed and in control."
         cta={{ label: "Talk to Our Team", to: '/contact' }}
       >
         <Reveal delay={4}>
-          <p className="mt-6 max-w-2xl text-navy-500">
-            Minchi Business is designed for businesses that want to manage their own operations and access real-time information as data is updated.
-          </p>
-        </Reveal>
-        <Reveal delay={5}>
-          <div className="mt-12 max-w-2xl">
-            <DeviceMockup className="w-full" />
+          <div className="mt-14 max-w-3xl">
+            <InfoFlowIllustration className="w-full" />
           </div>
         </Reveal>
       </PageHero>
 
-      {/* ===== Modules ===== */}
+      {/* ===== What we do — four stages ===== */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Modules</span>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">What we do</span>
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                Everything connected. Built in.
+                From daily business activity to organised information.
               </h2>
-            </Reveal>
-            <Reveal delay={2}>
-              <p className="mt-5 text-lg text-navy-500">
-                Eight connected modules covering the full spectrum of business operations — from point of sale to assets.
-              </p>
             </Reveal>
           </div>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {modules.map((m, i) => (
-              <Reveal key={m.name} delay={((i % 4) + 1) as 1 | 2 | 3 | 4 | 5}>
-                <ModuleCard name={m.name} desc={m.desc} index={i} />
+          <Reveal delay={2}>
+            <div className="mt-14">
+              <ProcessFourStage className="w-full" />
+            </div>
+          </Reveal>
+
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { num: '01', title: 'Gather', body: 'Collect business data, documents, records and operational information from the business.' },
+              { num: '02', title: 'Extract', body: 'Extract relevant information from documents, systems and business records.' },
+              { num: '03', title: 'Process', body: 'Organise, classify, verify and maintain business information using Minchi technology and our operational team.' },
+              { num: '04', title: 'Report', body: 'Provide structured records, summaries and reports that help business owners and authorised professionals understand business activities.' },
+            ].map((s, i) => (
+              <Reveal key={s.num} delay={(i + 1) as 1 | 2 | 3 | 4 | 5}>
+                <div className="border-t border-navy-100 pt-5">
+                  <span className="font-display text-sm font-bold gradient-brand-text">{s.num}</span>
+                  <h3 className="mt-2 font-display text-xl font-semibold text-navy-800">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{s.body}</p>
+                </div>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ===== Real-time feature ===== */}
-      <section className="relative py-24 lg:py-32 bg-navy-800 overflow-hidden">
-        <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
-        <div className="absolute top-1/3 right-0 h-[400px] w-[400px] rounded-full opacity-10 blur-3xl gradient-brand animate-gradient-shift" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
+      {/* ===== Network section ===== */}
+      <section className="relative py-24 lg:py-32 overflow-hidden">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl mx-auto text-center">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Connected</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-3xl lg:text-4xl font-bold leading-[1.1] tracking-tightest text-navy-800">
+                Your team. Your systems. Your professional network. Connected through Minchi.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-5 text-lg text-navy-500">
+                Minchi Business helps connect the information generated by your business with the people who need it.
+              </p>
+            </Reveal>
+          </div>
+
+          <Reveal delay={3}>
+            <div className="mt-14 rounded-3xl bg-white border border-navy-100 p-6 lg:p-10">
+              <NetworkIllustration className="w-full" />
+            </div>
+          </Reveal>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {[
+              { group: 'Business Owner / Management', items: ['Business owners', 'Directors', 'Managers'] },
+              { group: 'Internal Business Team', items: ['Employees', 'Supervisors', 'Operational staff'] },
+              { group: 'External Professional Network', items: ['Accountants', 'Auditors', 'Tax consultants', 'HR consultants', 'Lawyers', 'Other advisors'] },
+            ].map((g, i) => (
+              <Reveal key={g.group} delay={(i + 1) as 1 | 2 | 3}>
+                <div className="rounded-2xl border border-navy-100 p-6 h-full">
+                  <h3 className="font-display text-base font-semibold text-navy-800">{g.group}</h3>
+                  <ul className="mt-4 space-y-2">
+                    {g.items.map((it) => (
+                      <li key={it} className="flex items-center gap-2 text-sm text-navy-500">
+                        <span className="h-1 w-1 rounded-full gradient-brand" />
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={4}>
+            <div className="mt-10 rounded-2xl border border-brand-orange/20 bg-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <p className="text-sm text-navy-600">
+                Are you an accountant, auditor, tax consultant or advisor? Collaborate with us and leverage Minchi with your clients.
+              </p>
+              <Link
+                to="/pro"
+                className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3"
+              >
+                Minchi Pro
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ===== Keep your team ===== */}
+      <section className="relative py-24 lg:py-32 bg-navy-50/40">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Already have a team? Keep them.</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                We work alongside your existing team.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
+                You don't need to replace your employees, managers, systems or external professionals. Minchi works with your existing setup and helps keep business information organised.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            {keepOptions.map((opt, i) => (
+              <Reveal key={opt.title} delay={(i + 1) as 1 | 2 | 3}>
+                <div className="group h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
+                    <opt.icon className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
+                  </div>
+                  <h3 className="mt-6 font-display text-xl font-semibold text-navy-800">{opt.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{opt.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== What we help organise ===== */}
+      <section className="relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] items-start">
             <div>
               <Reveal>
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-300">Real-time</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Scope</span>
               </Reveal>
               <Reveal delay={1}>
-                <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-white">
-                  Information the moment it happens.
+                <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                  What we help organise.
                 </h2>
               </Reveal>
               <Reveal delay={2}>
-                <p className="mt-6 text-lg text-navy-200 leading-relaxed max-w-lg">
-                  Every sale, stock movement, bill and staff entry updates instantly across your system. Your team always works with the current picture of the business.
+                <p className="mt-5 text-navy-500 leading-relaxed">
+                  The scope of services is agreed according to each business's requirements. These are the areas Minchi Business can support.
                 </p>
-              </Reveal>
-              <Reveal delay={3}>
-                <ul className="mt-8 space-y-3">
-                  {[
-                    'Live dashboards across every module',
-                    'Data updates as transactions occur',
-                    'Access from laptop, tablet and mobile',
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-navy-100">
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full gradient-brand" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
               </Reveal>
             </div>
             <Reveal delay={2}>
-              <div className="relative">
-                <div className="rounded-3xl bg-white/5 border border-white/10 p-6 backdrop-blur">
-                  <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full gradient-brand animate-pulse-soft" />
-                      <span className="text-sm text-navy-200 font-medium">Live overview</span>
-                    </div>
-                    <span className="text-xs text-navy-300">Updated now</span>
-                  </div>
-                  <div className="mt-5 grid grid-cols-2 gap-4">
-                    {[
-                      { label: 'Sales today', value: '€12,480', trend: '+8%' },
-                      { label: 'Orders', value: '342', trend: '+12%' },
-                      { label: 'Stock items', value: '1,860', trend: 'stable' },
-                      { label: 'Active staff', value: '24', trend: 'on shift' },
-                    ].map((stat) => (
-                      <div key={stat.label} className="rounded-2xl bg-white/5 p-4">
-                        <p className="text-xs text-navy-300">{stat.label}</p>
-                        <p className="mt-2 font-display text-2xl font-bold text-white">{stat.value}</p>
-                        <p className="mt-1 text-xs gradient-brand-text font-semibold">{stat.trend}</p>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-4 rounded-2xl bg-white/5 p-4">
-                    <p className="text-xs text-navy-300">Revenue this week</p>
-                    <div className="mt-3 flex items-end gap-2 h-16">
-                      {[40, 65, 50, 80, 72, 95, 60].map((h, i) => (
-                        <div key={i} className="flex-1 rounded-t-md gradient-brand opacity-80" style={{ height: `${h}%` }} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {areas.map((a) => (
+                  <li key={a} className="flex items-start gap-3 rounded-xl border border-navy-100 bg-white px-5 py-4 transition-colors duration-300 hover:border-navy-200">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full gradient-brand">
+                      <Check className="h-3 w-3 text-white" />
+                    </span>
+                    <span className="text-sm text-navy-700">{a}</span>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== How it works ===== */}
+      <section className="relative py-24 lg:py-32 bg-navy-800 overflow-hidden">
+        <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-300">How it works</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-white">
+                Three simple steps.
+              </h2>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid gap-8 lg:grid-cols-3">
+            {[
+              { num: '01', title: 'Understand', body: 'We learn about your business, existing systems, information sources and reporting requirements.' },
+              { num: '02', title: 'Connect', body: 'We establish the agreed information collection and processing workflows with your team and existing systems.' },
+              { num: '03', title: 'Deliver', body: 'We maintain organised business information and provide reports and visibility according to the agreed service.' },
+            ].map((s, i) => (
+              <Reveal key={s.num} delay={(i + 1) as 1 | 2 | 3}>
+                <div className="relative">
+                  <span className="font-display text-5xl font-bold text-white/10">{s.num}</span>
+                  <h3 className="mt-4 font-display text-2xl font-semibold text-white">{s.title}</h3>
+                  <p className="mt-3 text-navy-200 leading-relaxed">{s.body}</p>
+                  {i < 2 && (
+                    <div className="hidden lg:block absolute top-8 -right-4 h-px w-8 gradient-brand" />
+                  )}
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -262,15 +266,20 @@ export default function Business() {
         <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-10 text-center">
           <Reveal>
             <h2 className="font-display text-4xl lg:text-5xl font-bold leading-[1.1] tracking-tightest text-navy-800">
-              Everything connected.
+              Spend less time managing information.
               <br />
-              <span className="gradient-brand-text">Your business in control.</span>
+              <span className="gradient-brand-text">More time running your business.</span>
             </h2>
           </Reveal>
           <Reveal delay={1}>
+            <p className="mt-6 text-lg text-navy-500 max-w-2xl mx-auto">
+              Let Minchi take care of the information processes behind your business.
+            </p>
+          </Reveal>
+          <Reveal delay={2}>
             <Link
               to="/contact"
-              className="group mt-10 inline-flex items-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)]"
+              className="group mt-10 inline-flex items-center gap-2 rounded-full bg-navy-800 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-navy-700 hover:gap-3"
             >
               Talk to Our Team
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />

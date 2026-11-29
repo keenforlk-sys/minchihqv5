@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Check } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import { InfoFlowIllustration, DeviceMockup, HeroNetworkIllustration } from '../components/Illustrations';
+import { InfoFlowIllustration, DeviceMockup, HeroNetworkIllustration, ProSupportIllustration } from '../components/Illustrations';
 import EcosystemDiagram from '@/components/EcosystemDiagram';
 
 export default function Home() {
@@ -52,72 +52,106 @@ export default function Home() {
             </div>
           </Reveal>
 
-          {/* Two choices */}
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            {/* Operate */}
+          {/* Three choices */}
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            {/* Minchi Business (was Operate) */}
             <Reveal delay={1}>
               <Link
-                to="/operate"
-                className="group relative block rounded-3xl bg-white border border-navy-100 p-8 lg:p-10 transition-all duration-500 hover:border-navy-200 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)] hover:-translate-y-1"
+                to="/business"
+                className="group relative block rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:border-navy-200 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.18)] hover:-translate-y-1"
               >
                 <div className="absolute top-6 right-6 inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1 text-[11px] font-semibold text-navy-600">
                   <Sparkles className="h-3 w-3 text-brand-orange" />
-                  Recommended for most businesses
+                  For businesses
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy-800">
                     <img src="/Minchi_Logo.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Operate</span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Business</span>
                 </div>
-                <h2 className="mt-6 font-display text-3xl font-bold tracking-tightest text-navy-800">
+                <h2 className="mt-6 font-display text-2xl font-bold tracking-tightest text-navy-800">
                   We manage your information.
                 </h2>
-                <p className="mt-4 text-navy-500 leading-relaxed">
-                  Our team manage your business information, giving you better reporting and visibility while you focus on running your business.
+                <p className="mt-4 text-sm text-navy-500 leading-relaxed">
+                  Our team manages your business information, giving you better reporting and visibility while you focus on running your business.
                 </p>
+                <p className="mt-4 text-xs font-medium text-navy-400">Supported by professionals — accountants, auditors, tax consultants and advisors.</p>
 
-                <div className="mt-8 h-40">
+                <div className="mt-8 h-36">
                   <InfoFlowIllustration className="h-full w-full" />
                 </div>
 
                 <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 group-hover:gap-3">
-                  Explore Operate
+                  Explore Minchi Business
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </div>
               </Link>
             </Reveal>
 
-            {/* Business */}
+            {/* Minchi Apps (was Business) */}
             <Reveal delay={2}>
               <Link
-                to="/business"
-                className="group relative block rounded-3xl bg-navy-800 p-8 lg:p-10 transition-all duration-500 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.4)] hover:-translate-y-1 overflow-hidden"
+                to="/apps"
+                className="group relative block rounded-3xl bg-navy-800 p-8 transition-all duration-500 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.4)] hover:-translate-y-1 overflow-hidden"
               >
                 <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
-                <div className="absolute -top-20 -right-20 h-48 w-48 rounded-full opacity-20 blur-3xl gradient-brand" aria-hidden />
                 <div className="relative">
                   <div className="flex items-center gap-3">
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white">
                       <img src="/Minchi_Logo.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi Business</span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi Apps</span>
                   </div>
-                  <h2 className="mt-6 font-display text-3xl font-bold tracking-tightest text-white">
+                  <h2 className="mt-6 font-display text-2xl font-bold tracking-tightest text-white">
                     You manage your business.
                   </h2>
-                  <p className="mt-4 text-navy-200 leading-relaxed">
-                    A complete business management solution, including POS, for your own team.
+                  <p className="mt-4 text-sm text-navy-200 leading-relaxed">
+                    Complete business apps, including POS, for your own team — sales, stock, staff and more.
                   </p>
 
-                  <div className="mt-8 h-40">
+                  <div className="mt-8 h-36">
                     <DeviceMockup className="h-full w-full" />
                   </div>
 
                   <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-300 group-hover:gap-3">
-                    Explore Business
+                    Explore Minchi Apps
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
+                </div>
+              </Link>
+            </Reveal>
+
+            {/* Minchi Pro (Professionals) */}
+            <Reveal delay={3}>
+              <Link
+                to="/pro"
+                className="group relative block rounded-3xl bg-white border-2 border-brand-orange/25 p-8 transition-all duration-500 hover:border-brand-orange/50 hover:shadow-[0_24px_60px_-20px_rgba(255,92,26,0.2)] hover:-translate-y-1"
+              >
+                <div className="absolute top-6 right-6 inline-flex items-center gap-1.5 rounded-full bg-brand-orange/10 px-3 py-1 text-[11px] font-semibold text-navy-600">
+                  <Sparkles className="h-3 w-3 text-brand-orange" />
+                  For professionals
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl gradient-brand">
+                    <img src="/Minchi_Logo.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Pro</span>
+                </div>
+                <h2 className="mt-6 font-display text-2xl font-bold tracking-tightest text-navy-800">
+                  Professionals supporting businesses.
+                </h2>
+                <p className="mt-4 text-sm text-navy-500 leading-relaxed">
+                  Partner with us or serve your own clients — leverage Minchi's organised information to power your professional work.
+                </p>
+
+                <div className="mt-8 h-36">
+                  <ProSupportIllustration className="h-full w-full" />
+                </div>
+
+                <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 group-hover:gap-3">
+                  Explore Minchi Pro
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </div>
               </Link>
             </Reveal>
@@ -140,15 +174,15 @@ export default function Home() {
               </Reveal>
               <Reveal delay={2}>
                 <p className="mt-6 text-lg text-navy-500 leading-relaxed max-w-lg">
-                  Minchi Operate connects staff and management with their professional network. Minchi Business gives teams the supporting tools. Everything flows through one platform.
+                  Minchi Business connects staff and management with their professional network. Minchi Apps gives teams the supporting tools. Minchi Pro brings professionals to businesses. Everything flows through one platform.
                 </p>
               </Reveal>
               <Reveal delay={3}>
                 <ul className="mt-8 space-y-3">
                   {[
-                    'Operate — connects staff, management and professionals',
-                    'Business — POS, sales, stock, staff and more, run by your team',
-                    'Professionals — collaborate and leverage Minchi with clients',
+                    'Minchi Business — connects staff, management and professionals',
+                    'Minchi Apps — POS, sales, stock, staff and more, run by your team',
+                    'Minchi Pro — professionals collaborating with and supporting businesses',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3 text-navy-700">
                       <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-50">
@@ -197,10 +231,10 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
               <Link
-                to="/professionals"
+                to="/pro"
                 className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:bg-white/5"
               >
-                For Professionals
+                Minchi Pro
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             </div>

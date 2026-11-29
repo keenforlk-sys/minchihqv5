@@ -6,9 +6,9 @@ const columns = [
   {
     title: 'Solutions',
     links: [
-      { label: 'Operate', to: '/operate' },
-      { label: 'Business', to: '/business' },
-      { label: 'Professionals', to: '/professionals' },
+      { label: 'Minchi Business', to: '/business' },
+      { label: 'Minchi Apps', to: '/apps' },
+      { label: 'Minchi Pro', to: '/pro' },
     ],
   },
   {

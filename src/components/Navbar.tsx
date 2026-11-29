@@ -4,9 +4,9 @@ import { Menu, X, ArrowRight } from 'lucide-react';
 import Logo from './Logo';
 
 const links = [
-  { label: 'Operate', to: '/operate' },
   { label: 'Business', to: '/business' },
-  { label: 'Professionals', to: '/professionals' },
+  { label: 'Apps', to: '/apps' },
+  { label: 'Pro', to: '/pro' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];

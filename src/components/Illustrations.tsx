@@ -26,6 +26,46 @@ const fontBody = "'Inter', sans-serif";
 const fontDisplay = "'Plus Jakarta Sans', sans-serif";
 
 /* ============================================================
+   PRO SUPPORT — homepage Pro card
+   A professional node extending support to a business node,
+   one gentle pulse on the supporting arc.
+   ============================================================ */
+export function ProSupportIllustration({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 320 150" className={className} fill="none" role="img" aria-label="Professionals supporting businesses through Minchi">
+      <Defs />
+      <circle cx="160" cy="75" r="66" fill={`url(#${G})`} opacity="0.06" className="animate-pulse-soft" />
+
+      {/* business node */}
+      <g transform="translate(28, 59)">
+        <rect width="104" height="32" rx="16" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
+        <circle cx="17" cy="16" r="5" fill="#15162A" fillOpacity="0.2" />
+        <text x="30" y="20.5" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Business</text>
+      </g>
+
+      {/* supporting arc with pulse */}
+      <path d="M140 75 C 170 40, 190 40, 220 60" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <path d="M140 75 C 170 40, 190 40, 220 60" stroke={`url(#${G})`} strokeWidth="2.25" strokeLinecap="round" strokeDasharray="10 160" className="animate-flow-comet" />
+
+      {/* professional node */}
+      <g transform="translate(190, 59)">
+        <rect width="104" height="32" rx="16" fill="white" stroke={`url(#${G})`} strokeOpacity="0.45" strokeWidth="1.25" filter="url(#minchi-soft)" />
+        <circle cx="17" cy="16" r="5" fill={`url(#${G})`} />
+        <text x="30" y="20.5" fill="#2E3454" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Pro</text>
+      </g>
+
+      {/* Minchi beneath */}
+      <g transform="translate(122, 106)">
+        <rect width="76" height="28" rx="14" fill="#15162A" filter="url(#minchi-soft)" />
+        <image href="/Minchi_Logo.png" x="10" y="5" width="18" height="18" preserveAspectRatio="xMidYMid meet" />
+        <text x="34" y="17.5" fill="white" style={{ fontSize: '10px', fontWeight: 700, fontFamily: fontDisplay }}>Minchi</text>
+      </g>
+      <line x1="160" y1="46" x2="160" y2="104" stroke="#15162A" strokeOpacity="0.08" strokeWidth="1" strokeDasharray="3 4" />
+    </svg>
+  );
+}
+
+/* ============================================================
    HERO NETWORK — Homepage hero, right side
    Compact constellation: businesses and professionals
    orbiting one Minchi hub, with a slow comet.
@@ -94,7 +134,7 @@ export function HeroNetworkIllustration({ className = '' }: { className?: string
    ============================================================ */
 export function InfoFlowIllustration({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 640 360" className={className} fill="none" role="img" aria-label="Business information flowing from sources through Minchi Operate into organised reports">
+    <svg viewBox="0 0 640 360" className={className} fill="none" role="img" aria-label="Business information flowing from sources through Minchi Business into organised reports">
       <Defs />
 
       {/* column labels */}
@@ -135,7 +175,7 @@ export function InfoFlowIllustration({ className = '' }: { className?: string })
         <rect width="128" height="64" rx="32" fill="#15162A" filter="url(#minchi-soft)" />
         <image href="/Minchi_Logo.png" x="16" y="16" width="32" height="32" preserveAspectRatio="xMidYMid meet" />
         <text x="60" y="34" fill="white" style={{ fontSize: '13px', fontWeight: 700, fontFamily: fontDisplay }}>MINCHI</text>
-        <text x="60" y="48" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.2em', fontFamily: fontBody }}>OPERATE</text>
+        <text x="60" y="48" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.2em', fontFamily: fontBody }}>BUSINESS</text>
       </g>
 
       {/* output report — single outline card with gradient spine */}
@@ -239,7 +279,7 @@ export function NetworkIllustration({ className = '' }: { className?: string }) 
   );
 
   return (
-    <svg viewBox="0 0 700 360" className={className} fill="none" role="img" aria-label="Minchi Operate connects staff and management with their professional network">
+    <svg viewBox="0 0 700 360" className={className} fill="none" role="img" aria-label="Minchi Business connects staff and management with their professional network">
       <Defs />
 
       {/* left connectors + pulses */}
@@ -281,7 +321,7 @@ export function NetworkIllustration({ className = '' }: { className?: string }) 
         <rect width="160" height="80" rx="20" fill="#15162A" filter="url(#minchi-soft)" />
         <image href="/Minchi_Logo.png" x="18" y="18" width="36" height="36" preserveAspectRatio="xMidYMid meet" />
         <text x="70" y="38" fill="white" style={{ fontSize: '13px', fontWeight: 700, fontFamily: fontDisplay }}>MINCHI</text>
-        <text x="70" y="54" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.2em', fontFamily: fontBody }}>OPERATE</text>
+        <text x="70" y="54" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.2em', fontFamily: fontBody }}>BUSINESS</text>
       </g>
 
       {/* right column */}
@@ -296,7 +336,7 @@ export function NetworkIllustration({ className = '' }: { className?: string }) 
       <g transform={`translate(${centreX - 10}, 296)`}>
         <rect width="180" height="40" rx="20" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
         <circle cx="20" cy="20" r="5" fill="#15162A" fillOpacity="0.2" />
-        <text x="34" y="24.5" fill="#4A5079" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Minchi Business</text>
+        <text x="34" y="24.5" fill="#4A5079" style={{ fontSize: '11px', fontWeight: 600, fontFamily: fontBody }}>Minchi Apps</text>
         <text x="34" y="34" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.12em', fontFamily: fontBody }}>SUPPORTING TOOLS</text>
       </g>
       <line x1={centreX + 80} y1={centreY + 42} x2={centreX + 80} y2={294} stroke="#15162A" strokeOpacity="0.09" strokeWidth="1.25" strokeDasharray="3 4" />
@@ -498,7 +538,7 @@ export function ProfessionalBridgeIllustration({ className = '' }: { className?:
   const hubX = 320;
 
   return (
-    <svg viewBox="0 0 640 330" className={className} fill="none" role="img" aria-label="Minchi Operate bridges staff and management with professionals, supported by Minchi Business">
+    <svg viewBox="0 0 640 330" className={className} fill="none" role="img" aria-label="Minchi Business bridges staff and management with professionals, supported by Minchi Apps">
       <Defs />
 
       {/* side labels */}
@@ -552,14 +592,14 @@ export function ProfessionalBridgeIllustration({ className = '' }: { className?:
       <circle cx={hubX} cy={cy} r="64" fill={`url(#${G})`} opacity="0.07" className="animate-pulse-soft" />
       <rect x={hubX - 70} y={cy - 34} width="140" height="68" rx="18" fill="#15162A" filter="url(#minchi-soft)" />
       <image href="/Minchi_Logo.png" x={hubX - 17} y={cy - 25} width="34" height="34" preserveAspectRatio="xMidYMid meet" />
-      <text x={hubX} y={cy + 24} textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.2em', fontFamily: fontBody }}>MINCHI OPERATE</text>
+      <text x={hubX} y={cy + 24} textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.2em', fontFamily: fontBody }}>MINCHI BUSINESS</text>
 
       {/* Business as supporting tools */}
       <line x1={hubX} y1={cy + 36} x2={hubX} y2={268} stroke="#15162A" strokeOpacity="0.09" strokeWidth="1.25" strokeDasharray="3 4" />
       <g transform={`translate(${hubX - 110}, 268)`}>
         <rect width="220" height="44" rx="22" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
         <circle cx="24" cy="22" r="6" fill="#15162A" fillOpacity="0.2" />
-        <text x="40" y="19.5" fill="#4A5079" style={{ fontSize: '11.5px', fontWeight: 600, fontFamily: fontBody }}>Minchi Business</text>
+        <text x="40" y="19.5" fill="#4A5079" style={{ fontSize: '11.5px', fontWeight: 600, fontFamily: fontBody }}>Minchi Apps</text>
         <text x="40" y="32" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.14em', fontFamily: fontBody }}>SUPPORTING TOOLS · POS · SALES · STOCK</text>
       </g>
     </svg>
