@@ -22,6 +22,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/operate" element={<Operate />} />
             <Route path="/business" element={<Business />} />
+            <Route path="/professionals" element={<Professionals />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />

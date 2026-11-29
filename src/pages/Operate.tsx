@@ -137,6 +137,21 @@ export default function Operate() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={4}>
+            <div className="mt-10 rounded-2xl border border-brand-orange/20 bg-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <p className="text-sm text-navy-600">
+                Are you an accountant, auditor, tax consultant or advisor? Collaborate with us and leverage Minchi with your clients.
+              </p>
+              <Link
+                to="/professionals"
+                className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3"
+              >
+                For Professionals
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
