@@ -106,7 +106,7 @@ export default function Home() {
                     You manage your business.
                   </h2>
                   <p className="mt-4 text-sm text-navy-200 leading-relaxed">
-                    Complete business apps, including POS, for your own team — sales, stock, staff and more.
+                    Complete business apps, including POS, for your own team — sales, stock, staff, bills, assets, events and more.
                   </p>
 
                   <div className="mt-8 h-36">
