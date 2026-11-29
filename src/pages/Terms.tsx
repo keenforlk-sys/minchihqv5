@@ -10,8 +10,8 @@ export default function Terms() {
           <div className="space-y-10">
             {[
               { h: 'Acceptance', p: 'By accessing this website, you agree to these terms. If you do not agree, please discontinue use of the site.' },
-              { h: 'Services', p: 'Minchi offers two solutions: Minchi Operate, a technology-enabled business information management service, and Minchi Business, a complete management solution including POS. The specific scope of any service is agreed with each client.' },
-              { h: 'No regulated advice', p: 'Minchi Operate provides information gathering, extraction, processing and reporting. It does not constitute accounting, auditing, tax, legal or other regulated professional advice. Such services should be obtained from qualified professionals.' },
+              { h: 'Services', p: 'Minchi offers two solutions: Minchi Business, a technology-enabled business information management service, and Minchi Apps, a complete business apps solution including POS. The specific scope of any service is agreed with each client.' },
+              { h: 'No regulated advice', p: 'Minchi Business provides information gathering, extraction, processing and reporting. It does not constitute accounting, auditing, tax, legal or other regulated professional advice. Such services should be obtained from qualified professionals.' },
               { h: 'Intellectual property', p: 'All content, illustrations, graphics and materials on this website are the property of Minchi and may not be reproduced without permission.' },
               { h: 'Contact', p: 'Questions about these terms can be directed to us through our contact page.' },
             ].map((s, i) => (

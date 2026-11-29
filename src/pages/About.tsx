@@ -177,18 +177,18 @@ export default function About() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <Reveal>
             <h2 className="font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800 max-w-2xl">
-              Operate. Business. Professionals. One ecosystem.
+              Business. Apps. Pro. One ecosystem.
             </h2>
           </Reveal>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             <Reveal delay={1}>
               <div className="rounded-3xl bg-white border border-navy-100 p-8 lg:p-10 h-full">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Operate</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Business</span>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-navy-800">We manage your information.</h3>
                 <p className="mt-3 text-navy-500 leading-relaxed">
                   A dedicated team handles gathering, extracting, processing and reporting your business information — connecting staff and management with their professional network.
                 </p>
-                <Link to="/operate" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3">
+                <Link to="/business" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3">
                   Learn more
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
@@ -198,12 +198,12 @@ export default function About() {
               <div className="rounded-3xl bg-navy-800 p-8 lg:p-10 h-full relative overflow-hidden">
                 <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
                 <div className="relative">
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi Business</span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi Apps</span>
                   <h3 className="mt-4 font-display text-2xl font-semibold text-white">You manage your operations.</h3>
                   <p className="mt-3 text-navy-200 leading-relaxed">
-                    A complete management solution including POS, giving your team the supporting tools to run sales, stock, bills, staff and more — all connected.
+                    Complete business apps including POS, giving your team the supporting tools to run sales, stock, bills, staff and more — all connected.
                   </p>
-                  <Link to="/business" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-300 hover:gap-3">
+                  <Link to="/apps" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-300 hover:gap-3">
                     Learn more
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
@@ -212,12 +212,12 @@ export default function About() {
             </Reveal>
             <Reveal delay={3}>
               <div className="rounded-3xl bg-white border-2 border-brand-orange/20 p-8 lg:p-10 h-full">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">For Professionals</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Pro</span>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-navy-800">Leverage Minchi.</h3>
                 <p className="mt-3 text-navy-500 leading-relaxed">
                   Partner with us, serve your own clients on organised information, or collaborate in the professional network built around the businesses Minchi serves.
                 </p>
-                <Link to="/professionals" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3">
+                <Link to="/pro" className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3">
                   Learn more
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>

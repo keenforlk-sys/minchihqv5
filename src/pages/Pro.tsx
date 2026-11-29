@@ -8,12 +8,12 @@ const engage = [
   {
     icon: Handshake,
     title: 'Partner with us',
-    body: 'Work alongside the Minchi Operate team. We maintain organised business information for shared clients, and you focus on your professional engagement.',
+    body: 'Work alongside the Minchi Business team. We maintain organised business information for shared clients, and you focus on your professional engagement.',
   },
   {
     icon: Briefcase,
     title: 'Serve your own clients',
-    body: 'Use Minchi as the information backbone for your practice. Your clients stay organised through Minchi Operate while you deliver your services on top of clean, structured records.',
+    body: 'Use Minchi as the information backbone for your practice. Your clients stay organised through Minchi Business while you deliver your services on top of clean, structured records.',
   },
   {
     icon: Users,
@@ -40,11 +40,11 @@ const disciplines = [
   { name: 'Business advisors', desc: 'Reliable operational reports for confident advice.' },
 ];
 
-export default function Professionals() {
+export default function Pro() {
   return (
     <>
       <PageHero
-        eyebrow="Minchi for Professionals"
+        eyebrow="Minchi Pro"
         title={<>Leverage Minchi. Focus on your craft.</>}
         subtitle="Minchi keeps business information organised — so accountants, auditors, tax consultants, HR consultants, lawyers and advisors can work with clean, structured records from day one."
         cta={{ label: 'Partner With Us', to: '/contact' }}
@@ -102,7 +102,7 @@ export default function Professionals() {
         </div>
       </section>
 
-      {/* ===== Bridge graphic — Operate between businesses and professionals ===== */}
+      {/* ===== Bridge graphic ===== */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40 overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl mx-auto text-center">
@@ -111,12 +111,12 @@ export default function Professionals() {
             </Reveal>
             <Reveal delay={1}>
               <h2 className="mt-5 font-display text-3xl lg:text-4xl font-bold leading-[1.1] tracking-tightest text-navy-800">
-                Minchi Operate sits between your clients and their information.
+                Minchi Business sits between your clients and their information.
               </h2>
             </Reveal>
             <Reveal delay={2}>
               <p className="mt-5 text-lg text-navy-500">
-                Staff and management run the business. Professionals get organised information. Minchi Operate connects both sides.
+                Staff and management run the business. Professionals get organised information. Minchi Business connects both sides.
               </p>
             </Reveal>
           </div>
@@ -224,11 +224,11 @@ export default function Professionals() {
               <div className="h-full rounded-3xl bg-white border border-navy-100 p-8 lg:p-10">
                 <div className="flex items-center gap-2.5">
                   <span className="h-2 w-2 rounded-full gradient-brand" />
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Operate</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-400">Minchi Business</span>
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-navy-800">The professional connection.</h3>
                 <p className="mt-3 text-navy-500 leading-relaxed">
-                  Minchi Operate works directly with professionals. Our team keeps each business's information organised and shares it with the accountants, auditors and consultants who need it — with access agreed by the business.
+                  Minchi Business works directly with professionals. Our team keeps each business's information organised and shares it with the accountants, auditors and consultants who need it — with access agreed by the business.
                 </p>
                 <ul className="mt-6 space-y-2">
                   {['Agreed, scoped access for each engagement', 'Organised records and reports on demand', 'Direct collaboration with the Minchi team'].map((item) => (
@@ -238,8 +238,8 @@ export default function Professionals() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/operate" className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3">
-                  Explore Operate
+                <Link to="/business" className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 hover:gap-3">
+                  Explore Minchi Business
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -250,11 +250,11 @@ export default function Professionals() {
                 <div className="relative">
                   <div className="flex items-center gap-2.5">
                     <span className="h-2 w-2 rounded-full bg-navy-300" />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi Business</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi Apps</span>
                   </div>
                   <h3 className="mt-4 font-display text-2xl font-semibold text-white">The supporting tools.</h3>
                   <p className="mt-3 text-navy-200 leading-relaxed">
-                    Minchi Business gives your clients the day-to-day tools — POS, sales, stock, staff and more. The information it generates flows into Minchi Operate and reaches you, organised and ready.
+                    Minchi Apps gives your clients the day-to-day tools — POS, sales, stock, staff and more. The information it generates flows into Minchi Business and reaches you, organised and ready.
                   </p>
                   <ul className="mt-6 space-y-2">
                     {['Real-time records from live operations', 'Your clients stay hands-on with their business', 'Information flows to you without chasing'].map((item) => (
@@ -264,8 +264,8 @@ export default function Professionals() {
                       </li>
                     ))}
                   </ul>
-                  <Link to="/business" className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-300 hover:gap-3">
-                    Explore Business
+                  <Link to="/apps" className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-300 hover:gap-3">
+                    Explore Minchi Apps
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>

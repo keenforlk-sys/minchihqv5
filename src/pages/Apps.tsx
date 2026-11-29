@@ -133,18 +133,18 @@ function ModuleVisual({ index }: { index: number }) {
   );
 }
 
-export default function Business() {
+export default function Apps() {
   return (
     <>
       <PageHero
-        eyebrow="Minchi Business"
+        eyebrow="Minchi Apps"
         title={<>Your entire business. One complete solution.</>}
         subtitle="Manage sales, stock, bills, assets, staff and more. Everything your business needs, including POS, in one connected system."
         cta={{ label: "Talk to Our Team", to: '/contact' }}
       >
         <Reveal delay={4}>
           <p className="mt-6 max-w-2xl text-navy-500">
-            Minchi Business is designed for businesses that want to manage their own operations and access real-time information as data is updated.
+            Minchi Apps is designed for businesses that want to manage their own operations and access real-time information as data is updated.
           </p>
         </Reveal>
         <Reveal delay={5}>
