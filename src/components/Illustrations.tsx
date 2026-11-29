@@ -72,7 +72,7 @@ export function ProSupportIllustration({ className = '' }: { className?: string 
    ============================================================ */
 export function HeroNetworkIllustration({ className = '' }: { className?: string }) {
   const satellites = [
-    { x: 70, y: 70, label: 'Business', accent: false },
+    { x: 70, y: 70, label: 'HQ', accent: false },
     { x: 400, y: 60, label: 'Pro', accent: true },
     { x: 90, y: 250, label: 'Business', accent: true },
     { x: 390, y: 260, label: 'Apps', accent: false },
