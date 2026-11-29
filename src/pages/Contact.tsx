@@ -6,11 +6,11 @@ import { ContactIllustration } from '../components/Illustrations';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-const interestOptions = ['Operate', 'Business', 'Not sure'] as const;
+const interestOptions = ['Minchi Business', 'Minchi Apps', 'Minchi Pro', 'Not sure'] as const;
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle');
-  const [interest, setInterest] = useState<string>('Operate');
+  const [interest, setInterest] = useState<string>('Minchi Business');
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -30,7 +30,7 @@ export default function Contact() {
     setTimeout(() => {
       setStatus('success');
       form.reset();
-      setInterest('Operate');
+      setInterest('Minchi Business');
     }, 900);
   };
 
