@@ -9,21 +9,22 @@
 ## Brand personality & voice
 
 - Minimal, premium, refined; avoid cookie-cutter or generic templates.
-- Consistent brand iconography is important — the official Minchi icon (`Minchi_Logo.png`) must be used in all brand-mark contexts.
+- Official Minchi icon (`Minchi_Logo.png`) must be used in all brand-mark contexts.
 
 ## Visual design & UX direction
 
 - Framework: Vite + React (JSX), Tailwind CSS, Lucide React icons, `@/` path alias → `src/`.
-- Brand mark: `Minchi_Logo.png` is the canonical icon; old standalone "M" letter marks have been removed site-wide.
-- Key pages/sections include: Homepage (Operate & Business choice cards), Ecosystem illustration, Operate page (information-flow + network illustrations), Business page, About page.
-- Custom SVG illustrations are used for conceptual visuals (ecosystem, flow, network, about); brand marks within these use the official icon.
-- Layouts and motion should remain stable when swapping brand assets.
+- Brand mark: `Minchi_Logo.png` is canonical; old standalone "M" letter marks removed site-wide.
+- Key pages/sections: Homepage (Operate & Business choice cards), Ecosystem illustration, Operate page, Business page, About page.
+- Custom SVG illustrations for conceptual visuals (ecosystem, flow, network, about); brand marks within these use the official icon.
+- Navigation: desktop nav has "Log in" text link + "Let's Talk" CTA button; mobile menu has "Log in" button above "Let's Talk". Footer has a "Product access" column with "Log in" and "Sign up" links.
+- Login/signup links point to external Minchi Business portal (`business.minchihq.com/login`, `business.minchihq.com/signup`).
 
 ## Decisions, constraints & rationale
 
-- Do not install extra UI/icon/theme packages beyond the template defaults unless explicitly requested.
-- Use Lucide React for UI icons (not for the Minchi brand mark).
-- All old M-shaped marks replaced with `Minchi_Logo.png` to ensure brand consistency.
+- Do not install extra UI/icon/theme packages beyond template defaults unless explicitly requested.
+- Use Lucide React for UI icons; `Minchi_Logo.png` for brand mark only.
+- Login/signup access added to nav (desktop + mobile) and footer "Product access" group so users can reach the Business portal from any page.
 - Validation pattern: run typecheck + production build before considering work complete.
 
 ## Open questions & assumptions

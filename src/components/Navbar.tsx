@@ -70,7 +70,13 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="hidden lg:block">
+          <div className="hidden lg:flex items-center gap-4">
+            <a
+              href="https://business.minchihq.com/login"
+              className="text-sm font-medium text-navy-500 transition-colors duration-300 hover:text-navy-800"
+            >
+              Log in
+            </a>
             <Link
               to="/contact"
               className="group inline-flex items-center gap-2 rounded-full bg-navy-800 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-navy-700 hover:gap-3"
@@ -111,9 +117,15 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
+          <a
+            href="https://business.minchihq.com/login"
+            className="mt-3 flex items-center justify-center gap-2 rounded-full border border-navy-100 px-5 py-3.5 text-sm font-semibold text-navy-800 transition-colors hover:bg-navy-50"
+          >
+            Log in
+          </a>
           <Link
             to="/contact"
-            className="mt-3 flex items-center justify-center gap-2 rounded-full gradient-brand px-5 py-3.5 text-sm font-semibold text-white"
+            className="flex items-center justify-center gap-2 rounded-full gradient-brand px-5 py-3.5 text-sm font-semibold text-white"
           >
             Let's Talk
             <ArrowRight className="h-4 w-4" />
