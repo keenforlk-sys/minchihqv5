@@ -1,8 +1,19 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Check } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import { InfoFlowIllustration, DeviceMockup, HeroNetworkIllustration, ProSupportIllustration } from '../components/Illustrations';
+import { BusinessCardIllustration, AppsCardIllustration, HeroNetworkIllustration, ProSupportIllustration } from '../components/Illustrations';
 import EcosystemDiagram from '@/components/EcosystemDiagram';
+
+const clientLogos = [
+  'Northwind Traders',
+  'Sagara Group',
+  'Bluewave Logistics',
+  'Ceylon Foods',
+  'Atlas Retail',
+  'Meridian Partners',
+  'Harbour Cafe Co.',
+  'Vertex Constructions',
+];
 
 export default function Home() {
   return (
@@ -54,7 +65,7 @@ export default function Home() {
 
           {/* Three choices */}
           <div className="mt-8 grid gap-6 lg:grid-cols-3">
-            {/* Minchi Business (was Operate) */}
+            {/* Minchi Business */}
             <Reveal delay={1}>
               <Link
                 to="/business"
@@ -78,7 +89,7 @@ export default function Home() {
                 </p>
 
                 <div className="mt-8 h-36">
-                  <InfoFlowIllustration className="h-full w-full" />
+                  <BusinessCardIllustration className="h-full w-full" />
                 </div>
 
                 <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-800 transition-all duration-300 group-hover:gap-3">
@@ -110,7 +121,7 @@ export default function Home() {
                   </p>
 
                   <div className="mt-8 h-36">
-                    <DeviceMockup className="h-full w-full" />
+                    <AppsCardIllustration className="h-full w-full" />
                   </div>
 
                   <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-300 group-hover:gap-3">
@@ -154,6 +165,25 @@ export default function Home() {
                 </div>
               </Link>
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== Clients marquee ===== */}
+      <section className="relative border-y border-navy-100 bg-white/60 py-8 overflow-hidden">
+        <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">
+          Trusted by growing businesses
+        </p>
+        <div className="relative">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" aria-hidden />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" aria-hidden />
+          <div className="marquee w-max items-center gap-14 pr-14">
+            {[...clientLogos, ...clientLogos].map((name, i) => (
+              <span key={`${name}-${i}`} className="flex shrink-0 items-center gap-2.5 text-lg font-display font-semibold text-navy-300 whitespace-nowrap">
+                <span className="h-2 w-2 rounded-full bg-navy-100" aria-hidden />
+                {name}
+              </span>
+            ))}
           </div>
         </div>
       </section>

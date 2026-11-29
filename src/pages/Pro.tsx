@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Handshake, Briefcase, Users, ShieldCheck, LineChart, FolderKanban } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
-import { ProfessionalsIllustration, ProfessionalBridgeIllustration } from '../components/Illustrations';
+import { ProfessionalsIllustration } from '../components/Illustrations';
 
 const engage = [
   {
@@ -99,33 +99,6 @@ export default function Pro() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ===== Bridge graphic ===== */}
-      <section className="relative py-24 lg:py-32 bg-navy-50/40 overflow-hidden">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl mx-auto text-center">
-            <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">The bridge</span>
-            </Reveal>
-            <Reveal delay={1}>
-              <h2 className="mt-5 font-display text-3xl lg:text-4xl font-bold leading-[1.1] tracking-tightest text-navy-800">
-                Minchi Business sits between your clients and their information.
-              </h2>
-            </Reveal>
-            <Reveal delay={2}>
-              <p className="mt-5 text-lg text-navy-500">
-                Staff and management run the business. Professionals get organised information. Minchi Business connects both sides.
-              </p>
-            </Reveal>
-          </div>
-
-          <Reveal delay={3}>
-            <div className="mt-14 rounded-3xl bg-white border border-navy-100 p-6 lg:p-10">
-              <ProfessionalBridgeIllustration className="w-full" />
-            </div>
-          </Reveal>
         </div>
       </section>
 
