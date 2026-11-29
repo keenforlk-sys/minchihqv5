@@ -76,7 +76,6 @@ export default function Home() {
                 <p className="mt-4 text-sm text-navy-500 leading-relaxed">
                   Our team manages your business information, giving you better reporting and visibility while you focus on running your business.
                 </p>
-                <p className="mt-4 text-xs font-medium text-navy-400">Supported by professionals — accountants, auditors, tax consultants and advisors.</p>
 
                 <div className="mt-8 h-36">
                   <InfoFlowIllustration className="h-full w-full" />
