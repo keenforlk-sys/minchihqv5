@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Check } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import { InfoFlowIllustration, DeviceMockup } from '../components/Illustrations';
+import { InfoFlowIllustration, DeviceMockup, HeroNetworkIllustration } from '../components/Illustrations';
 import EcosystemDiagram from '@/components/EcosystemDiagram';
 
 export default function Home() {
@@ -14,24 +14,33 @@ export default function Home() {
         <div className="absolute top-1/2 -left-32 h-72 w-72 rounded-full bg-navy-50 opacity-60 blur-3xl" aria-hidden />
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-3xl">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500 backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
-                Business. Refreshed.
-              </span>
-            </Reveal>
-            <Reveal delay={1}>
-              <h1 className="mt-7 font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-tightest text-navy-800">
-                Business.
-                <br />
-                <span className="gradient-brand-text">Refreshed.</span>
-              </h1>
-            </Reveal>
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <div className="max-w-3xl">
+              <Reveal>
+                <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500 backdrop-blur">
+                  <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
+                  Business. Refreshed.
+                </span>
+              </Reveal>
+              <Reveal delay={1}>
+                <h1 className="mt-7 font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-tightest text-navy-800">
+                  Business.
+                  <br />
+                  <span className="gradient-brand-text">Refreshed.</span>
+                </h1>
+              </Reveal>
+              <Reveal delay={2}>
+                <p className="mt-6 text-xl lg:text-2xl font-light text-navy-500 max-w-xl">
+                  A better way to manage your business.
+                </p>
+              </Reveal>
+            </div>
+
             <Reveal delay={2}>
-              <p className="mt-6 text-xl lg:text-2xl font-light text-navy-500 max-w-xl">
-                A better way to manage your business.
-              </p>
+              <div className="relative hidden lg:block">
+                <div className="absolute inset-0 grid-bg opacity-40 rounded-full" aria-hidden />
+                <HeroNetworkIllustration className="relative w-full" />
+              </div>
             </Reveal>
           </div>
 
@@ -126,20 +135,20 @@ export default function Home() {
               </Reveal>
               <Reveal delay={1}>
                 <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                  One connected environment for your entire business.
+                  One connected environment for businesses and professionals.
                 </h2>
               </Reveal>
               <Reveal delay={2}>
                 <p className="mt-6 text-lg text-navy-500 leading-relaxed max-w-lg">
-                  Minchi Operate manages your information while Minchi Business runs your operations — two products, one connected environment designed for modern companies.
+                  Minchi Operate connects staff and management with their professional network. Minchi Business gives teams the supporting tools. Everything flows through one platform.
                 </p>
               </Reveal>
               <Reveal delay={3}>
                 <ul className="mt-8 space-y-3">
                   {[
-                    'Operate — our team manages your information and reporting',
-                    'Business — POS, sales, stock, bills, staff and more, run by your team',
-                    'Both built on one platform, so everything stays connected',
+                    'Operate — connects staff, management and professionals',
+                    'Business — POS, sales, stock, staff and more, run by your team',
+                    'Professionals — collaborate and leverage Minchi with clients',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3 text-navy-700">
                       <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-50">
@@ -168,24 +177,33 @@ export default function Home() {
         <div className="relative mx-auto max-w-4xl px-5 sm:px-8 lg:px-10 text-center">
           <Reveal>
             <h2 className="font-display text-4xl lg:text-5xl font-bold tracking-tightest text-white">
-              Two ways to manage.
+              Businesses and professionals.
               <br />
-              <span className="gradient-brand-text">One refreshed business.</span>
+              <span className="gradient-brand-text">One refreshed way forward.</span>
             </h2>
           </Reveal>
           <Reveal delay={1}>
             <p className="mt-6 text-lg text-navy-200 max-w-2xl mx-auto">
-              Whether you want a dedicated team handling your business information, or a complete system to manage operations yourself — Minchi gives you a better way forward.
+              Whether you want a dedicated team handling your business information, a complete system to manage operations yourself, or you are a professional who wants to leverage Minchi with your clients — there is a place for you here.
             </p>
           </Reveal>
           <Reveal delay={2}>
-            <Link
-              to="/contact"
-              className="group mt-10 inline-flex items-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)]"
-            >
-              Let's Talk
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </Link>
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2 rounded-full gradient-brand px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:shadow-[0_16px_40px_-12px_rgba(255,92,26,0.5)]"
+              >
+                Let's Talk
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+              <Link
+                to="/professionals"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:gap-3 hover:bg-white/5"
+              >
+                For Professionals
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>

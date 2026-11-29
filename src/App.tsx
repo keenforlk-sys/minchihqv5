@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import Operate from './pages/Operate';
 import Business from './pages/Business';
 import About from './pages/About';
+import Professionals from './pages/Professionals';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';

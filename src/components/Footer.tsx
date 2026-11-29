@@ -8,6 +8,7 @@ const columns = [
     links: [
       { label: 'Operate', to: '/operate' },
       { label: 'Business', to: '/business' },
+      { label: 'Professionals', to: '/professionals' },
     ],
   },
   {

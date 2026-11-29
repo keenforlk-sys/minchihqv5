@@ -6,6 +6,7 @@ import Logo from './Logo';
 const links = [
   { label: 'Operate', to: '/operate' },
   { label: 'Business', to: '/business' },
+  { label: 'Professionals', to: '/professionals' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
