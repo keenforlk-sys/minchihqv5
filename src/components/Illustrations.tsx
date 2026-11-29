@@ -128,67 +128,87 @@ export function HeroNetworkIllustration({ className = '' }: { className?: string
 }
 
 /* ============================================================
-   INFO FLOW — Operate hero
-   Three quiet source lines converge into one travelling
-   light-pulse path that ends in an organised report.
+   BUSINESS CARD — homepage Minchi Business card
+   Compact: three source rows converge on the Minchi hub,
+   one organised report on the right.
    ============================================================ */
-export function InfoFlowIllustration({ className = '' }: { className?: string }) {
+export function BusinessCardIllustration({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 640 360" className={className} fill="none" role="img" aria-label="Business information flowing from sources through Minchi Business into organised reports">
+    <svg viewBox="0 0 320 150" className={className} fill="none" role="img" aria-label="Business information flowing through Minchi into organised reports">
       <Defs />
 
-      {/* column labels */}
-      <text x="70" y="40" textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.2em', fontFamily: fontBody }}>SOURCES</text>
-      <text x="556" y="40" textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.2em', fontFamily: fontBody }}>ORGANISED</text>
-
-      {/* source lines — three minimal document rows, no boxes */}
+      {/* source rows */}
       {[0, 1, 2].map((i) => (
-        <g key={i} transform={`translate(24, ${86 + i * 84})`}>
-          <rect x="0" y={i * 8} width="10" height="10" rx="5" fill={`url(#${G})`} opacity={i === 1 ? 1 : 0.35} />
-          <rect x="24" y={i * 8} width="88" height="5" rx="2.5" fill="#15162A" fillOpacity="0.28" />
-          <rect x="24" y={i * 8 + 13} width="60" height="4" rx="2" fill="#15162A" fillOpacity="0.1" />
+        <g key={i} transform={`translate(14, ${38 + i * 26})`}>
+          <rect width="8" height="8" rx="4" fill={`url(#${G})`} opacity={i === 1 ? 1 : 0.4} />
+          <rect x="16" width="56" height="4.5" rx="2.25" fill="#15162A" fillOpacity="0.25" />
+          <rect x="16" y="9" width="36" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.1" />
         </g>
       ))}
 
-      {/* converging flow rail */}
-      <path d="M130 96 C 300 96, 340 180, 470 180" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
-      <path d="M130 180 C 300 180, 340 180, 470 180" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
-      <path d="M130 264 C 300 264, 340 180, 470 180" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      {/* converging rails + pulses */}
+      <path d="M96 44 C 136 44, 146 75, 172 75" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <path d="M96 96 C 136 96, 146 75, 172 75" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <path d="M96 44 C 136 44, 146 75, 172 75" stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeDasharray="10 120" className="animate-flow-comet" />
+      <path d="M96 96 C 136 96, 146 75, 172 75" stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeDasharray="10 120" className="animate-flow-comet" style={{ animationDelay: '1.4s' }} />
 
-      {/* travelling light pulses */}
-      {['M130 96 C 300 96, 340 180, 470 180', 'M130 180 C 300 180, 340 180, 470 180', 'M130 264 C 300 264, 340 180, 470 180'].map((d, i) => (
-        <path
-          key={i}
-          d={d}
-          stroke={`url(#${G})`}
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeDasharray="18 400"
-          className="animate-flow-comet"
-          style={{ animationDelay: `${i * 1.1}s` }}
-        />
-      ))}
+      {/* Minchi hub */}
+      <circle cx="192" cy="75" r="26" fill={`url(#${G})`} opacity="0.08" className="animate-pulse-soft" />
+      <circle cx="192" cy="75" r="20" fill="#15162A" filter="url(#minchi-soft)" />
+      <image href="/Minchi_Logo.png" x="180" y="63" width="24" height="24" preserveAspectRatio="xMidYMid meet" />
 
-      {/* central Minchi pill */}
-      <g transform="translate(470, 148)">
-        <circle cx="-32" cy="32" r="52" fill={`url(#${G})`} opacity="0.08" />
-        <rect width="128" height="64" rx="32" fill="#15162A" filter="url(#minchi-soft)" />
-        <image href="/Minchi_Logo.png" x="16" y="16" width="32" height="32" preserveAspectRatio="xMidYMid meet" />
-        <text x="60" y="34" fill="white" style={{ fontSize: '13px', fontWeight: 700, fontFamily: fontDisplay }}>MINCHI</text>
-        <text x="60" y="48" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.2em', fontFamily: fontBody }}>BUSINESS</text>
+      {/* connector to report */}
+      <path d="M218 75 L252 75" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <path d="M218 75 L252 75" stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeDasharray="8 60" className="animate-flow-comet" style={{ animationDelay: '0.7s' }} />
+
+      {/* organised report */}
+      <g transform="translate(254, 49)" className="animate-float-slow">
+        <rect width="56" height="52" rx="8" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" filter="url(#minchi-soft)" />
+        <rect x="10" y="10" width="5" height="32" rx="2.5" fill={`url(#${G})`} />
+        <rect x="22" y="11" width="26" height="4" rx="2" fill="#15162A" fillOpacity="0.3" />
+        <rect x="22" y="20" width="20" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.1" />
+        <rect x="22" y="28" width="24" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.1" />
+        <rect x="22" y="36" width="16" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.06" />
       </g>
+    </svg>
+  );
+}
 
-      {/* output report — single outline card with gradient spine */}
-      <g transform="translate(492, 258)" className="animate-float-slow">
-        <rect width="112" height="74" rx="10" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" filter="url(#minchi-soft)" />
-        <rect x="14" y="14" width="6" height="46" rx="3" fill={`url(#${G})`} />
-        <rect x="30" y="16" width="56" height="5" rx="2.5" fill="#15162A" fillOpacity="0.3" />
-        <rect x="30" y="29" width="42" height="4" rx="2" fill="#15162A" fillOpacity="0.1" />
-        <rect x="30" y="41" width="52" height="4" rx="2" fill="#15162A" fillOpacity="0.1" />
-        <rect x="30" y="53" width="34" height="4" rx="2" fill="#15162A" fillOpacity="0.06" />
+/* ============================================================
+   APPS CARD — homepage Minchi Apps card
+   Compact dashboard: KPIs, a line chart with one comet,
+   and a quiet bar chart.
+   ============================================================ */
+export function AppsCardIllustration({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 320 150" className={className} fill="none" role="img" aria-label="Minchi Apps dashboard with sales and stock at a glance">
+      <Defs />
+
+      <g transform="translate(34, 16)" className="animate-float-slow">
+        <rect width="252" height="112" rx="12" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" filter="url(#minchi-soft)" />
+
+        {/* top bar */}
+        <circle cx="18" cy="16" r="3" fill="#15162A" fillOpacity="0.15" />
+        <circle cx="30" cy="16" r="3" fill="#15162A" fillOpacity="0.15" />
+        <circle cx="42" cy="16" r="3" fill="#15162A" fillOpacity="0.15" />
+        <line x1="0" y1="30" x2="252" y2="30" stroke="#15162A" strokeOpacity="0.07" strokeWidth="1" />
+
+        {/* KPIs */}
+        <text x="16" y="56" fill="#15162A" style={{ fontSize: '16px', fontWeight: 700, fontFamily: fontDisplay }}>€12.4k</text>
+        <rect x="76" y="44" width="34" height="14" rx="7" fill={`url(#${G})`} opacity="0.12" />
+        <text x="93" y="54" textAnchor="middle" fill="#FF5C1A" style={{ fontSize: '8px', fontWeight: 700, fontFamily: fontBody }}>+8%</text>
+        <text x="128" y="56" fill="#9BA1BA" style={{ fontSize: '9px', fontWeight: 500, fontFamily: fontBody }}>342 orders today</text>
+
+        {/* line chart with comet */}
+        <rect x="16" y="66" width="132" height="34" rx="8" fill="#15162A" fillOpacity="0.03" />
+        <path d="M26 92 L44 82 L62 86 L80 74 L98 78 L116 70 L138 74" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M26 92 L44 82 L62 86 L80 74 L98 78 L116 70 L138 74" stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="18 120" className="animate-flow-comet" />
+
+        {/* bar chart */}
+        {[14, 22, 18, 26, 20].map((h, i) => (
+          <rect key={i} x={168 + i * 16} y={94 - h} width="9" height={h} rx="4.5" fill={i === 4 ? `url(#${G})` : '#15162A'} fillOpacity={i === 4 ? 1 : 0.1} />
+        ))}
       </g>
-      <path d="M534 212 C 534 228, 534 234, 534 254" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
-      <path d="M534 212 C 534 228, 534 234, 534 254" stroke={`url(#${G})`} strokeWidth="2.5" strokeLinecap="round" strokeDasharray="14 40" className="animate-flow-comet" />
     </svg>
   );
 }
@@ -472,15 +492,15 @@ export function ProfessionalsIllustration({ className = '' }: { className?: stri
     { x: 570, y: 60, label: 'Tax consultants' },
   ];
   const cx = 320;
-  const cy = 240;
+  const cy = 230;
 
   return (
-    <svg viewBox="0 0 640 330" className={className} fill="none" role="img" aria-label="Professionals connecting with the Minchi platform">
+    <svg viewBox="0 0 640 370" className={className} fill="none" role="img" aria-label="Professionals connecting with the Minchi platform">
       <Defs />
 
       {/* halo + rings around hub */}
       <circle cx={cx} cy={cy} r="72" fill={`url(#${G})`} opacity="0.07" className="animate-pulse-soft" />
-      <circle cx={cx} cy={cy} r="160" stroke="#15162A" strokeOpacity="0.05" strokeWidth="1" />
+      <circle cx={cx} cy={cy} r="140" stroke="#15162A" strokeOpacity="0.05" strokeWidth="1" />
 
       {/* arcs from professionals to hub */}
       {pros.map((p, i) => (
@@ -522,85 +542,6 @@ export function ProfessionalsIllustration({ className = '' }: { className?: stri
         <rect width="168" height="32" rx="16" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" filter="url(#minchi-soft)" />
         <circle cx="16" cy="16" r="4" fill={`url(#${G})`} />
         <text x="28" y="20" fill="#4A5079" style={{ fontSize: '10.5px', fontWeight: 600, letterSpacing: '0.08em', fontFamily: fontBody }}>PARTNER WITH MINCHI</text>
-      </g>
-    </svg>
-  );
-}
-
-/* ============================================================
-   PROFESSIONAL BRIDGE — Operate between staff/management and
-   professionals; Business as supporting tools underneath.
-   ============================================================ */
-export function ProfessionalBridgeIllustration({ className = '' }: { className?: string }) {
-  const staffSide = ['Owners', 'Directors', 'Managers', 'Employees'];
-  const proSide = ['Accountants', 'Auditors', 'Tax consultants', 'Lawyers'];
-  const cy = 150;
-  const hubX = 320;
-
-  return (
-    <svg viewBox="0 0 640 330" className={className} fill="none" role="img" aria-label="Minchi Business bridges staff and management with professionals, supported by Minchi Apps">
-      <Defs />
-
-      {/* side labels */}
-      <text x="90" y="24" textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.18em', fontFamily: fontBody }}>STAFF &amp; MANAGEMENT</text>
-      <text x="550" y="24" textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '10px', fontWeight: 600, letterSpacing: '0.18em', fontFamily: fontBody }}>PROFESSIONALS</text>
-
-      {/* connectors + pulses */}
-      {[...staffSide.map((_, i) => ({ x: 30, y: 60 + i * 52, hub: false })), ...proSide.map((_, i) => ({ x: 470, y: 60 + i * 52, hub: true }))].map((n, i) => (
-        <g key={`c${i}`}>
-          <path
-            d={n.hub
-              ? `M ${n.x} ${n.y + 14} C ${n.x + 90} ${n.y}, ${hubX + 130} ${cy - 40}, ${hubX + 58} ${cy}`
-              : `M ${n.x + 140} ${n.y + 14} C ${n.x + 60} ${n.y}, ${hubX - 130} ${cy - 40}, ${hubX - 58} ${cy}`}
-            stroke="#15162A"
-            strokeOpacity="0.09"
-            strokeWidth="1.25"
-          />
-          <path
-            d={n.hub
-              ? `M ${n.x} ${n.y + 14} C ${n.x + 90} ${n.y}, ${hubX + 130} ${cy - 40}, ${hubX + 58} ${cy}`
-              : `M ${n.x + 140} ${n.y + 14} C ${n.x + 60} ${n.y}, ${hubX - 130} ${cy - 40}, ${hubX - 58} ${cy}`}
-            stroke={`url(#${G})`}
-            strokeWidth="2.25"
-            strokeLinecap="round"
-            strokeDasharray="12 240"
-            className="animate-flow-comet"
-            style={{ animationDelay: `${(i % 4) * 0.8}s` }}
-          />
-        </g>
-      ))}
-
-      {/* staff nodes */}
-      {staffSide.map((label, i) => (
-        <g key={label} transform={`translate(30, ${60 + i * 52})`}>
-          <rect width="140" height="34" rx="17" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
-          <circle cx="17" cy="17" r="5" fill="#15162A" fillOpacity="0.15" />
-          <text x="31" y="21.5" fill="#2E3454" style={{ fontSize: '12px', fontWeight: 500, fontFamily: fontBody }}>{label}</text>
-        </g>
-      ))}
-
-      {/* professional nodes */}
-      {proSide.map((label, i) => (
-        <g key={label} transform={`translate(470, ${60 + i * 52})`}>
-          <rect width="140" height="34" rx="17" fill="white" stroke={`url(#${G})`} strokeOpacity="0.4" strokeWidth="1.25" filter="url(#minchi-soft)" />
-          <circle cx="17" cy="17" r="5" fill={`url(#${G})`} />
-          <text x="31" y="21.5" fill="#2E3454" style={{ fontSize: '12px', fontWeight: 500, fontFamily: fontBody }}>{label}</text>
-        </g>
-      ))}
-
-      {/* Operate hub */}
-      <circle cx={hubX} cy={cy} r="64" fill={`url(#${G})`} opacity="0.07" className="animate-pulse-soft" />
-      <rect x={hubX - 70} y={cy - 34} width="140" height="68" rx="18" fill="#15162A" filter="url(#minchi-soft)" />
-      <image href="/Minchi_Logo.png" x={hubX - 17} y={cy - 25} width="34" height="34" preserveAspectRatio="xMidYMid meet" />
-      <text x={hubX} y={cy + 24} textAnchor="middle" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.2em', fontFamily: fontBody }}>MINCHI BUSINESS</text>
-
-      {/* Business as supporting tools */}
-      <line x1={hubX} y1={cy + 36} x2={hubX} y2={268} stroke="#15162A" strokeOpacity="0.09" strokeWidth="1.25" strokeDasharray="3 4" />
-      <g transform={`translate(${hubX - 110}, 268)`}>
-        <rect width="220" height="44" rx="22" fill="white" stroke="#15162A" strokeOpacity="0.12" strokeWidth="1.25" filter="url(#minchi-soft)" />
-        <circle cx="24" cy="22" r="6" fill="#15162A" fillOpacity="0.2" />
-        <text x="40" y="19.5" fill="#4A5079" style={{ fontSize: '11.5px', fontWeight: 600, fontFamily: fontBody }}>Minchi Apps</text>
-        <text x="40" y="32" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.14em', fontFamily: fontBody }}>SUPPORTING TOOLS · POS · SALES · STOCK</text>
       </g>
     </svg>
   );

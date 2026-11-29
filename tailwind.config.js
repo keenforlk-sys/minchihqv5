@@ -40,6 +40,7 @@ export default {
         'flow-comet': 'flow-comet 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite',
         'travel-x': 'travel-x 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite',
         'travel-y': 'travel-y 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite',
+        'marquee': 'marquee 36s linear infinite',
         'pulse-soft': 'pulse-soft 4s ease-in-out infinite',
         'draw': 'draw 2.5s ease-in-out forwards',
         'orbit': 'orbit 20s linear infinite',
@@ -82,6 +83,10 @@ export default {
           '15%': { opacity: '1' },
           '85%': { opacity: '1' },
           '100%': { top: '100%', opacity: '0' },
+        },
+        'marquee': {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
         'pulse-soft': {
           '0%, 100%': { opacity: '0.4' },
