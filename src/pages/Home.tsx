@@ -19,7 +19,7 @@ export default function Home() {
               <Reveal>
                 <span className="inline-flex items-center gap-2 rounded-full border border-navy-100 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy-500 backdrop-blur">
                   <span className="h-1.5 w-1.5 rounded-full gradient-brand animate-pulse-soft" />
-                  Business. Refreshed.
+                  Minchi HQ.
                 </span>
               </Reveal>
               <Reveal delay={1}>
