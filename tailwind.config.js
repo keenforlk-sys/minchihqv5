@@ -38,6 +38,8 @@ export default {
         'spin-slow': 'spin-slow 40s linear infinite',
         'spin-slower': 'spin-slow 60s linear infinite',
         'flow-comet': 'flow-comet 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+        'travel-x': 'travel-x 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite',
+        'travel-y': 'travel-y 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite',
         'pulse-soft': 'pulse-soft 4s ease-in-out infinite',
         'draw': 'draw 2.5s ease-in-out forwards',
         'orbit': 'orbit 20s linear infinite',
@@ -68,6 +70,18 @@ export default {
           '0%': { strokeDashoffset: '440' },
           '70%': { strokeDashoffset: '0' },
           '100%': { strokeDashoffset: '-26' },
+        },
+        'travel-x': {
+          '0%': { left: '0%', opacity: '0' },
+          '15%': { opacity: '1' },
+          '85%': { opacity: '1' },
+          '100%': { left: '100%', opacity: '0' },
+        },
+        'travel-y': {
+          '0%': { top: '0%', opacity: '0' },
+          '15%': { opacity: '1' },
+          '85%': { opacity: '1' },
+          '100%': { top: '100%', opacity: '0' },
         },
         'pulse-soft': {
           '0%, 100%': { opacity: '0.4' },

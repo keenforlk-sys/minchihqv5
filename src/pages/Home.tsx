@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Check } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import { EcosystemIllustration, InfoFlowIllustration, DeviceMockup } from '../components/Illustrations';
+import { InfoFlowIllustration, DeviceMockup } from '../components/Illustrations';
+import EcosystemDiagram from '@/components/EcosystemDiagram';
 
 export default function Home() {
   return (
@@ -152,8 +153,8 @@ export default function Home() {
             </div>
             <Reveal delay={2}>
               <div className="relative">
-                <div className="absolute inset-0 grid-bg opacity-40 rounded-full" aria-hidden />
-                <EcosystemIllustration className="relative w-full" />
+                <div className="absolute inset-0 grid-bg opacity-40 rounded-3xl" aria-hidden />
+                <EcosystemDiagram />
               </div>
             </Reveal>
           </div>
