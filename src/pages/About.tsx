@@ -99,7 +99,7 @@ export default function About() {
               <Reveal delay={3}>
                 <div className="mt-8 space-y-4">
                   {[
-                    { icon: Building2, text: 'One company, two products, a single vision' },
+                    { icon: Building2, text: 'One company, One product, One Ecosystem' },
                     { icon: Compass, text: 'Product direction and partnerships guided from one place' },
                     { icon: ShieldCheck, text: 'Standards for quality, security and service across everything we deliver' },
                   ].map((f) => (
