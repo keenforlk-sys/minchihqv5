@@ -130,15 +130,15 @@ export default function Home() {
               </Reveal>
               <Reveal delay={2}>
                 <p className="mt-6 text-lg text-navy-500 leading-relaxed max-w-lg">
-                  Business activities, people, information and technology — working together through a single, elegant system designed for modern companies.
+                  Minchi Operate manages your information while Minchi Business runs your operations — two products, one connected environment designed for modern companies.
                 </p>
               </Reveal>
               <Reveal delay={3}>
                 <ul className="mt-8 space-y-3">
                   {[
-                    'Connected across sales, stock, bills, staff and more',
-                    'Information flows where your business needs it',
-                    'Designed to complement your existing team and tools',
+                    'Operate — our team manages your information and reporting',
+                    'Business — POS, sales, stock, bills, staff and more, run by your team',
+                    'Both built on one platform, so everything stays connected',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3 text-navy-700">
                       <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-50">

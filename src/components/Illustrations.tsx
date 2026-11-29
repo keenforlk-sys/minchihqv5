@@ -27,40 +27,74 @@ const fontDisplay = "'Plus Jakarta Sans', sans-serif";
 
 /* ============================================================
    ECOSYSTEM — Homepage
-   Calm concentric rings around a single navy hub. Hairline
-   spokes, whisper-quiet labels, one slow orbiting comet.
+   One hub, two product halves: Minchi Operate (information)
+   on the left, Minchi Business (operations) on the right.
+   Hairline spokes, whisper-quiet labels, one slow comet.
    ============================================================ */
 export function EcosystemIllustration({ className = '' }: { className?: string }) {
-  const nodes = [
-    { label: 'Income', angle: -90 },
-    { label: 'Expense', angle: -45 },
-    { label: 'Stock', angle: 0 },
-    { label: 'Staff', angle: 45 },
-    { label: 'Assets', angle: 90 },
-    { label: 'Finance', angle: 135 },
-    { label: 'Tax', angle: 180 },
-    { label: 'Reports', angle: -135 },
-  ];
+  const operateNodes = ['Records', 'Reports', 'Insights', 'Tax', 'Finance', 'Compliance'];
+  const businessNodes = ['POS', 'Sales', 'Stock', 'Staff', 'Bills', 'Assets'];
   const cx = 260;
-  const cy = 260;
-  const r = 180;
-  const hubR = 58;
+  const cy = 270;
+  const r = 165;
+  const hubR = 54;
+
+  const renderHalf = (
+    labels: string[],
+    side: 'left' | 'right',
+    accent: boolean
+  ) => {
+    const span = 140;
+    return labels.map((label, i) => {
+      const a = (-span / 2 + (span / (labels.length - 1)) * i) * Math.PI / 180;
+      const dir = side === 'right' ? 1 : -1;
+      const sin = Math.sin(a) * dir;
+      const cos = Math.cos(a);
+      const x = cx + r * sin;
+      const y = cy - r * cos;
+      const key = `${side}-${label}`;
+      return (
+        <g key={key}>
+          <line
+            x1={cx + (hubR + 12) * sin}
+            y1={cy - (hubR + 12) * cos}
+            x2={cx + (r - 12) * sin}
+            y2={cy - (r - 12) * cos}
+            stroke="#15162A"
+            strokeOpacity="0.08"
+            strokeWidth="1"
+          />
+          <circle cx={x} cy={y} r="5" fill="white" stroke="#15162A" strokeOpacity="0.25" strokeWidth="1.25" />
+          <circle cx={x} cy={y} r="2.5" fill={accent ? `url(#${G})` : '#15162A'} fillOpacity={accent ? 1 : 0.4} />
+          <text
+            x={x}
+            y={y + (cos >= 0 ? 26 : -18)}
+            textAnchor="middle"
+            fill="#6B7299"
+            style={{ fontSize: '11.5px', fontWeight: 500, letterSpacing: '0.02em', fontFamily: fontBody }}
+          >
+            {label}
+          </text>
+        </g>
+      );
+    });
+  };
 
   return (
-    <svg viewBox="0 0 520 520" className={className} fill="none" role="img" aria-label="Minchi ecosystem — business activities connected to a central platform">
+    <svg viewBox="0 0 520 520" className={className} fill="none" role="img" aria-label="Minchi ecosystem — Minchi Operate and Minchi Business connected to a central platform">
       <Defs />
 
       {/* halo behind the hub */}
       <circle cx={cx} cy={cy} r={hubR + 26} fill={`url(#${G})`} opacity="0.08" className="animate-pulse-soft" />
 
-      {/* concentric structure rings */}
+      {/* structure rings */}
       <circle cx={cx} cy={cy} r={r} stroke="#15162A" strokeOpacity="0.07" strokeWidth="1" />
-      <circle cx={cx} cy={cy} r={r - 44} stroke="#15162A" strokeOpacity="0.04" strokeWidth="1" />
+      <circle cx={cx} cy={cy} r={r - 40} stroke="#15162A" strokeOpacity="0.04" strokeWidth="1" />
 
       {/* slow rotating comet arc */}
       <g style={{ transformOrigin: `${cx}px ${cy}px` }} className="animate-spin-slow">
         <path
-          d={describeArc(cx, cy, r + 18, -34, 34)}
+          d={describeArc(cx, cy, r + 22, -34, 34)}
           stroke={`url(#${G})`}
           strokeWidth="2"
           strokeLinecap="round"
@@ -68,45 +102,22 @@ export function EcosystemIllustration({ className = '' }: { className?: string }
         />
       </g>
 
-      {/* hairline spokes */}
-      {nodes.map((n, i) => {
-        const rad = (n.angle * Math.PI) / 180;
-        return (
-          <line
-            key={i}
-            x1={cx + (hubR + 14) * Math.cos(rad)}
-            y1={cy + (hubR + 14) * Math.sin(rad)}
-            x2={cx + (r - 12) * Math.cos(rad)}
-            y2={cy + (r - 12) * Math.sin(rad)}
-            stroke="#15162A"
-            strokeOpacity="0.08"
-            strokeWidth="1"
-          />
-        );
-      })}
+      {/* Operate half — left, gradient accents */}
+      {renderHalf(operateNodes, 'left', true)}
+      {/* Business half — right, navy dots */}
+      {renderHalf(businessNodes, 'right', false)}
 
-      {/* nodes — small outline circles, no cards */}
-      {nodes.map((n, i) => {
-        const rad = (n.angle * Math.PI) / 180;
-        const x = cx + r * Math.cos(rad);
-        const y = cy + r * Math.sin(rad);
-        const labelY = y + (Math.sin(rad) >= 0 ? 30 : -22);
-        return (
-          <g key={i}>
-            <circle cx={x} cy={y} r="5" fill="white" stroke="#15162A" strokeOpacity="0.25" strokeWidth="1.25" />
-            <circle cx={x} cy={y} r="2.5" fill={`url(#${G})`} />
-            <text
-              x={x}
-              y={labelY}
-              textAnchor="middle"
-              fill="#6B7299"
-              style={{ fontSize: '12px', fontWeight: 500, letterSpacing: '0.02em', fontFamily: fontBody }}
-            >
-              {n.label}
-            </text>
-          </g>
-        );
-      })}
+      {/* product legend */}
+      <g>
+        <circle cx="46" cy="40" r="4" fill={`url(#${G})`} />
+        <text x="58" y="44" fill="#4A5079" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.16em', fontFamily: fontBody }}>OPERATE</text>
+        <text x="58" y="60" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.16em', fontFamily: fontBody }}>INFORMATION</text>
+      </g>
+      <g>
+        <circle cx="474" cy="40" r="4" fill="#15162A" fillOpacity="0.4" />
+        <text x="462" y="44" textAnchor="end" fill="#4A5079" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.16em', fontFamily: fontBody }}>BUSINESS</text>
+        <text x="462" y="60" textAnchor="end" fill="#9BA1BA" style={{ fontSize: '8px', fontWeight: 500, letterSpacing: '0.16em', fontFamily: fontBody }}>OPERATIONS</text>
+      </g>
 
       {/* centre hub */}
       <circle cx={cx} cy={cy} r={hubR} fill="#15162A" filter="url(#minchi-soft)" />
