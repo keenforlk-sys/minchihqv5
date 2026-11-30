@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Building2, Globe2, Cpu, Handshake, Compass, ShieldCheck, Crown, Users, Briefcase } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import { AboutIllustration } from '../components/Illustrations';

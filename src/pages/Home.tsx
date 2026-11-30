@@ -48,12 +48,31 @@ export default function Home() {
             </div>
 
             <Reveal delay={2}>
-              <div className="relative hidden lg:block">
+              <div className="relative mt-10 lg:mt-0">
                 <div className="absolute inset-0 grid-bg opacity-40 rounded-full" aria-hidden />
                 <HeroNetworkIllustration className="relative w-full" />
               </div>
             </Reveal>
           </div>
+
+          {/* Clients marquee — moved above the choices */}
+          <section className="relative mt-14 lg:mt-20 border-y border-navy-100 bg-white/60 py-8 overflow-hidden">
+            <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">
+              Trusted by growing businesses
+            </p>
+            <div className="relative">
+              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" aria-hidden />
+              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" aria-hidden />
+              <div className="marquee w-max items-center gap-14 pr-14">
+                {[...clientLogos, ...clientLogos].map((name, i) => (
+                  <span key={`${name}-${i}`} className="flex shrink-0 items-center gap-2.5 text-lg font-display font-semibold text-navy-300 whitespace-nowrap">
+                    <span className="h-2 w-2 rounded-full bg-navy-100" aria-hidden />
+                    {name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </section>
 
           <Reveal delay={3}>
             <div className="mt-14 lg:mt-20">
@@ -165,25 +184,6 @@ export default function Home() {
                 </div>
               </Link>
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== Clients marquee ===== */}
-      <section className="relative border-y border-navy-100 bg-white/60 py-8 overflow-hidden">
-        <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">
-          Trusted by growing businesses
-        </p>
-        <div className="relative">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" aria-hidden />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" aria-hidden />
-          <div className="marquee w-max items-center gap-14 pr-14">
-            {[...clientLogos, ...clientLogos].map((name, i) => (
-              <span key={`${name}-${i}`} className="flex shrink-0 items-center gap-2.5 text-lg font-display font-semibold text-navy-300 whitespace-nowrap">
-                <span className="h-2 w-2 rounded-full bg-navy-100" aria-hidden />
-                {name}
-              </span>
-            ))}
           </div>
         </div>
       </section>

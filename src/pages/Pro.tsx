@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Handshake, Briefcase, Users, ShieldCheck, LineChart, FolderKanban } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
-import { ProfessionalsIllustration } from '../components/Illustrations';
+import { ProWorkflowIllustration } from '../components/Illustrations';
 
 const engage = [
   {
@@ -51,7 +51,7 @@ export default function Pro() {
       >
         <Reveal delay={4}>
           <div className="mt-14 max-w-3xl">
-            <ProfessionalsIllustration className="w-full" />
+            <ProWorkflowIllustration className="w-full" />
           </div>
         </Reveal>
       </PageHero>

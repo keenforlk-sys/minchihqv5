@@ -3,7 +3,7 @@ import { ArrowRight, Check, Users, Briefcase, CreditCard } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import {
-  NetworkIllustration,
+  BusinessEcosystemWorkflow,
   ProcessFourStage,
 } from '../components/Illustrations';
 
@@ -46,13 +46,48 @@ export default function Business() {
       >
         <Reveal delay={4}>
           <div className="mt-14 max-w-4xl">
-            <NetworkIllustration className="w-full" />
+            <BusinessEcosystemWorkflow className="w-full" />
           </div>
         </Reveal>
       </PageHero>
 
-      {/* ===== What we do — four stages ===== */}
+      {/* ===== Keep your team ===== */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Already have a team? Keep them.</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                We work alongside your existing team.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
+                You don't need to replace your employees, managers, systems or external professionals. Minchi works with your existing setup and helps keep business information organised.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+            {keepOptions.map((opt, i) => (
+              <Reveal key={opt.title} delay={(i + 1) as 1 | 2 | 3}>
+                <div className="group h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
+                    <opt.icon className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
+                  </div>
+                  <h3 className="mt-6 font-display text-xl font-semibold text-navy-800">{opt.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{opt.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ===== What we do — four stages ===== */}
+      <section className="relative py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
             <Reveal>
@@ -90,43 +125,8 @@ export default function Business() {
         </div>
       </section>
 
-      {/* ===== Keep your team ===== */}
-      <section className="relative py-24 lg:py-32 bg-navy-50/40">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="max-w-2xl">
-            <Reveal>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Already have a team? Keep them.</span>
-            </Reveal>
-            <Reveal delay={1}>
-              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
-                We work alongside your existing team.
-              </h2>
-            </Reveal>
-            <Reveal delay={2}>
-              <p className="mt-6 text-lg text-navy-500 leading-relaxed">
-                You don't need to replace your employees, managers, systems or external professionals. Minchi works with your existing setup and helps keep business information organised.
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            {keepOptions.map((opt, i) => (
-              <Reveal key={opt.title} delay={(i + 1) as 1 | 2 | 3}>
-                <div className="group h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
-                    <opt.icon className="h-5 w-5 text-navy-800 transition-colors duration-300 group-hover:text-white" />
-                  </div>
-                  <h3 className="mt-6 font-display text-xl font-semibold text-navy-800">{opt.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{opt.body}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ===== What we help organise ===== */}
-      <section className="relative py-24 lg:py-32">
+      <section className="relative py-24 lg:py-32 bg-navy-50/40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] items-start">
             <div>
