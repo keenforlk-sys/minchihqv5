@@ -30,7 +30,7 @@ const keepOptions = [
   },
   {
     icon: CreditCard,
-    title: 'Already have a POS?',
+    title: 'Already have a ERP/POS/PMS/Excel or any other software?',
     body: 'Keep using it. We can work with your existing system and support other information management requirements. You can also use Minchi Foods or Minchi Sales for sales management.',
   },
 ];
