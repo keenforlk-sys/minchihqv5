@@ -6,7 +6,7 @@ import EcosystemDiagram from '@/components/EcosystemDiagram';
 
 const clientLogos = [
   'A2 Restaurant - Hikkaduwa',
-  'Sagara Group',
+  'Aliment Cafe - Galle Fort',
   'Bluewave Logistics',
   'Ceylon Foods',
   'Atlas Retail',
