@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Check } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import { BusinessCardIllustration, AppsCardIllustration, HeroNetworkIllustration, ProSupportIllustration } from '../components/Illustrations';
+import { BusinessCardIllustration, AppsCardIllustration, HeroNetworkIllustration, ProSupportIllustration, AICardIllustration } from '../components/Illustrations';
 import EcosystemDiagram from '@/components/EcosystemDiagram';
 
 const clientLogos = [
@@ -185,10 +185,46 @@ export default function Home() {
               </Link>
             </Reveal>
           </div>
+
+          {/* Minchi AI — featured card below the three choices */}
+          <Reveal delay={1}>
+            <Link
+              to="/ai"
+              className="group relative mt-6 block overflow-hidden rounded-3xl bg-gradient-to-br from-navy-800 to-navy-700 p-8 lg:p-10 transition-all duration-500 hover:shadow-[0_24px_60px_-20px_rgba(21,22,42,0.4)] hover:-translate-y-1"
+            >
+              <div className="absolute inset-0 grid-bg-navy opacity-40" aria-hidden />
+              <div className="absolute -top-32 -right-32 h-64 w-64 rounded-full opacity-10 blur-3xl gradient-brand animate-gradient-shift" aria-hidden />
+              <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl gradient-brand">
+                      <img src="/Minchi_Logo.png" alt="" className="h-7 w-7 object-contain" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-navy-300">Minchi AI</span>
+                  </div>
+                  <div className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-white">
+                    <Sparkles className="h-3 w-3 text-brand-yellow" />
+                    Intelligent analysis
+                  </div>
+                  <h2 className="mt-5 font-display text-3xl font-bold tracking-tightest text-white">
+                    Ask your business. Get answers.
+                  </h2>
+                  <p className="mt-4 max-w-lg text-sm text-navy-200 leading-relaxed">
+                    Minchi AI analyses your organised business data and helps you make decisions — through natural-language chat, instant summaries and intelligent insights. Built for businesses, professionals and our internal teams.
+                  </p>
+                  <div className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-300 group-hover:gap-3">
+                    Explore Minchi AI
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </div>
+                </div>
+                <div className="h-36 lg:h-40">
+                  <AICardIllustration className="h-full w-full" />
+                </div>
+              </div>
+            </Link>
+          </Reveal>
         </div>
       </section>
-
-      {/* ===== Ecosystem ===== */}
       <section className="relative py-24 lg:py-32 overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -203,7 +239,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={2}>
                 <p className="mt-6 text-lg text-navy-500 leading-relaxed max-w-lg">
-                  Minchi Business connects staff and management with their professional network. Minchi Apps gives teams the supporting tools. Minchi Pro brings professionals to businesses. Everything flows through one platform.
+                  Minchi Business connects staff and management with their professional network. Minchi Apps gives teams the supporting tools. Minchi Pro brings professionals to businesses. Minchi AI turns organised data into intelligent answers. Everything flows through one platform.
                 </p>
               </Reveal>
               <Reveal delay={3}>
@@ -212,6 +248,7 @@ export default function Home() {
                     'Minchi Business — connects staff, management and professionals',
                     'Minchi Apps — POS, sales, stock, staff and more, run by your team',
                     'Minchi Pro — professionals collaborating with and supporting businesses',
+                    'Minchi AI — intelligent analysis on top of organised business data',
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-3 text-navy-700">
                       <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-50">

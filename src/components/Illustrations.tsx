@@ -830,6 +830,58 @@ export function AboutIllustration({ className = '' }: { className?: string }) {
 }
 
 /* ============================================================
+   AI CARD — homepage Minchi AI card
+   Compact: a chat bubble with a spark, a data bar and a
+   trending line converging — AI analysing business data.
+   ============================================================ */
+export function AICardIllustration({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 320 150" className={className} fill="none" role="img" aria-label="Minchi AI analysing business data through natural-language chat">
+      <Defs />
+
+      {/* data bars on the left (source data) */}
+      <g transform="translate(14, 48)">
+        {[22, 34, 28, 40, 32].map((h, i) => (
+          <rect key={i} x={i * 12} y={48 - h} width="8" height={h} rx="3" fill="#15162A" fillOpacity={i === 3 ? 0.25 : 0.1} />
+        ))}
+      </g>
+
+      {/* converging rail + pulse to hub */}
+      <path d="M84 72 C 120 72, 140 75, 168 75" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <path d="M84 72 C 120 72, 140 75, 168 75" stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeDasharray="10 120" className="animate-flow-comet" />
+
+      {/* Minchi AI hub */}
+      <circle cx="188" cy="75" r="26" fill={`url(#${G})`} opacity="0.08" className="animate-pulse-soft" />
+      <circle cx="188" cy="75" r="20" fill="#15162A" filter="url(#minchi-soft)" />
+      {/* small spark icon in hub */}
+      <path d="M188 67 L190 73 L196 75 L190 77 L188 83 L186 77 L180 75 L186 73 Z" fill={`url(#${G})`} />
+
+      {/* connector to chat */}
+      <path d="M214 75 L244 75" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" />
+      <path d="M214 75 L244 75" stroke={`url(#${G})`} strokeWidth="2" strokeLinecap="round" strokeDasharray="8 60" className="animate-flow-comet" style={{ animationDelay: '0.7s' }} />
+
+      {/* AI chat bubble */}
+      <g transform="translate(246, 42)"><g className="animate-float-slow">
+        <rect width="64" height="66" rx="12" fill="white" stroke="#15162A" strokeOpacity="0.1" strokeWidth="1.25" filter="url(#minchi-soft)" />
+        {/* chat header */}
+        <rect x="8" y="8" width="20" height="4" rx="2" fill={`url(#${G})`} />
+        <circle cx="54" cy="10" r="2.5" fill={`url(#${G})`} />
+        {/* message dots */}
+        <circle cx="16" cy="26" r="3" fill={`url(#${G})`} />
+        <circle cx="26" cy="26" r="3" fill={`url(#${G})`} opacity="0.6" />
+        <circle cx="36" cy="26" r="3" fill={`url(#${G})`} opacity="0.3" />
+        {/* answer line */}
+        <rect x="10" y="38" width="44" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.15" />
+        <rect x="10" y="46" width="34" height="3.5" rx="1.75" fill="#15162A" fillOpacity="0.08" />
+        {/* trend indicator */}
+        <rect x="10" y="54" width="16" height="8" rx="4" fill={`url(#${G})`} opacity="0.15" />
+        <path d="M14 60 L18 56 L22 58 L26 52" stroke={`url(#${G})`} strokeWidth="1.25" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g></g>
+    </svg>
+  );
+}
+
+/* ============================================================
    AI ILLUSTRATION — Minchi AI page hero
    Central AI hub with three connected groups: businesses
    (data analysis), professionals (assisted work), and
@@ -887,7 +939,7 @@ export function AIIllustration({ className = '' }: { className?: string }) {
       <circle cx={cx} cy={cy} r="44" fill="#15162A" filter="url(#minchi-soft)" />
       <circle cx={cx} cy={cy} r="52" fill="none" stroke={`url(#${G})`} strokeWidth="1.25" opacity="0.5" />
       <image href="/Minchi_Logo.png" x={cx - 18} y={cy - 22} width="28" height="28" preserveAspectRatio="xMidYMid meet" />
-      <text x={cx} y={cx > cy ? cy + 24 : cy + 22} textAnchor="middle" fill="white" style={{ fontSize: '8px', fontWeight: 700, letterSpacing: '0.2em', fontFamily: fontDisplay }}>MINCHI AI</text>
+      <text x={cx} y={cy + 26} textAnchor="middle" fill="white" style={{ fontSize: '8px', fontWeight: 700, letterSpacing: '0.2em', fontFamily: fontDisplay }}>MINCHI AI</text>
 
       {/* floating chat bubbles */}
       <g transform="translate(170, 18)"><g className="animate-float-slow">
