@@ -29,7 +29,7 @@ const clientLogos = [
 'Ling - Ahangama',
 'Malu Cocktails & Sea Food - Galle Fort',
 'Mellow Restaurant & Bar',
-'Mermaid''s Kitchen Ahangama',
+'Mermaids Kitchen Ahangama',
 'Roaming Retreat - Shop',
 'Roaming Retreat Hostel & Villa',
 'Rollingpin Bakery - Ahangama',
