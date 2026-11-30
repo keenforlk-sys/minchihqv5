@@ -6,7 +6,7 @@ import { DeviceMockup } from '../components/Illustrations';
 import type { ReactNode } from 'react';
 
 const modules = [
-  { name: 'POS', desc: 'Restaurant and cafe point of sale with real-time sales tracking.' },
+  { name: 'Foods', desc: 'Restaurant and cafe point of sale with real-time sales tracking.' },
   { name: 'Sales', desc: 'Manage sales orders, customers and transactions across channels.' },
   { name: 'Stock', desc: 'Track inventory, stock movements and warehouse levels live.' },
   { name: 'Bills', desc: 'Record and manage supplier bills, expenses and payment cycles.' },
