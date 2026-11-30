@@ -9,6 +9,7 @@ const columns = [
       { label: 'Minchi Business', to: '/business' },
       { label: 'Minchi Apps', to: '/apps' },
       { label: 'Minchi Pro', to: '/pro' },
+      { label: 'Minchi AI', to: '/ai' },
     ],
   },
   {

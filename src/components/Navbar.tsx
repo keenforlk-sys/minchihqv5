@@ -7,6 +7,7 @@ const links = [
   { label: 'Business', to: '/business' },
   { label: 'Apps', to: '/apps' },
   { label: 'Pro', to: '/pro' },
+  { label: 'AI', to: '/ai' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];

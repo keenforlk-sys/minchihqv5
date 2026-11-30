@@ -7,6 +7,7 @@ import Apps from './pages/Apps';
 import Business from './pages/Business';
 import About from './pages/About';
 import Pro from './pages/Pro';
+import AI from './pages/AI';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/apps" element={<Apps />} />
             <Route path="/business" element={<Business />} />
             <Route path="/pro" element={<Pro />} />
+            <Route path="/ai" element={<AI />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />

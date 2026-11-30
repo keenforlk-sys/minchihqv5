@@ -46,6 +46,33 @@ function BriefcaseIcon(props: { className?: string }) {
   );
 }
 
+const managementTeam = [
+  {
+    name: 'Founder & CEO',
+    role: 'Chief Executive Officer',
+    icon: 'crown',
+    bio: 'Sets the vision and overall direction of Minchi — bringing technology and professional services together to refresh how businesses manage information.',
+  },
+  {
+    name: 'COO',
+    role: 'Chief Operating Officer',
+    icon: 'compass',
+    bio: 'Leads day-to-day operations and the information processing team, ensuring every business receives consistent, high-quality service.',
+  },
+  {
+    name: 'CIO',
+    role: 'Chief Information Officer',
+    icon: 'cpu',
+    bio: 'Oversees the technology platform and AI capabilities — the systems that collect, process and organise business information at scale.',
+  },
+  {
+    name: 'Head of Partnerships',
+    role: 'Professional Network',
+    icon: 'handshake',
+    bio: 'Builds and nurtures the network of accountants, auditors, consultants and advisors who collaborate with Minchi and its businesses.',
+  },
+];
+
 export default function About() {
   return (
     <>
@@ -137,7 +164,47 @@ export default function About() {
         </div>
       </section>
 
-      {/* Team */}
+      {/* Management team */}
+      <section className="relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl">
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Leadership</span>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="mt-5 font-display text-4xl lg:text-5xl font-bold leading-[1.05] tracking-tightest text-navy-800">
+                The management team.
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-5 text-lg text-navy-500">
+                The leadership that sets the direction of Minchi — across strategy, technology, operations and partnerships.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {managementTeam.map((m, i) => (
+              <Reveal key={m.name} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
+                <div className="group h-full rounded-3xl bg-white border border-navy-100 p-8 transition-all duration-500 hover:shadow-[0_20px_50px_-20px_rgba(21,22,42,0.15)] hover:-translate-y-1">
+                  <div className="relative mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-navy-50 transition-colors duration-300 group-hover:bg-navy-800">
+                    {m.icon === 'crown' && <Crown className="h-8 w-8 text-brand-orange transition-colors duration-300" />}
+                    {m.icon === 'compass' && <Compass className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
+                    {m.icon === 'cpu' && <Cpu className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
+                    {m.icon === 'users' && <Users className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
+                    {m.icon === 'handshake' && <Handshake className="h-8 w-8 text-navy-800 transition-colors duration-300 group-hover:text-white" />}
+                  </div>
+                  <h3 className="font-display text-lg font-semibold text-navy-800">{m.name}</h3>
+                  <p className="mt-1 text-sm font-semibold gradient-brand-text">{m.role}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-navy-500">{m.bio}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team groups */}
       <section className="relative py-24 lg:py-32 bg-navy-50/40">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
