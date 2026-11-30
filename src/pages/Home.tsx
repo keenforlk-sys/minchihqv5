@@ -13,7 +13,7 @@ const clientLogos = [
 'Cozy Corner',
 'Crave Ahangama',
 'Crust Ahangama',
-'Dhana''s Curry Pot',
+'Dhanas Curry Pot',
 'Dream Cabana',
 'Galle Smoke Kitchen',
 'Hakuna Matata - Ahangama',
