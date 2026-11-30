@@ -42,7 +42,7 @@ const clientLogos = [
 'Townhouse',
 'Unsung - Midigama',
 'Weligama Laundry',
-  'Vertex Constructions',
+'Zupiri Cafe - Ahangama',
 ];
 
 export default function Home() {
